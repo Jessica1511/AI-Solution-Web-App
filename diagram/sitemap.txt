@@ -1,0 +1,20 @@
+graph TD
+    Home --> About
+    Home --> Services
+    Home --> Portfolio
+    Home --> Events
+    Home --> Contact
+    Home --> Registration
+    Home --> Admin
+
+    Admin --> Dashboard
+    Dashboard --> Enquiries
+    Dashboard --> Services2[Services]
+    Dashboard --> Events2[Events]
+    Dashboard --> Portfolio2[Portfolio]
+    Dashboard --> Gallery
+    Dashboard --> Registrations
+    Dashboard --> Analytics
+    Dashboard --> Logout
+
+    Logout --> Home

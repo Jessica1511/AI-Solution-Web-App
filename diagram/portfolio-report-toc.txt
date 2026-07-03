@@ -1,0 +1,502 @@
+TABLE OF CONTENTS
+
+Front Cover
+  Module Code: [Insert Module Code]
+  Project Title: AI Solutions Ltd - Intelligent Systems Web Application
+  Student Name: [Insert Your Name]
+  Student ID: [Insert Your ID]
+
+Contents
+  List of Figures ............................................. [Page]
+  List of Tables ............................................. [Page]
+  List of Abbreviations ...................................... [Page]
+
+------------------------------------------------------------------------
+
+1. Requirements Specification
+   1.1 Project Overview
+       1.1.1 Client Background - AI Solutions Ltd
+       1.1.2 Problem Statement
+       1.1.3 Proposed Solution
+   1.2 Functional Requirements
+       1.2.1 Public User Requirements
+           FR-01: View Home Page with hero section and stats
+           FR-02: View About Page with company story and values
+           FR-03: View Services Page with active service listings
+           FR-04: View Portfolio Page with active project case studies
+           FR-05: View Events and Gallery Page with event listings and images
+           FR-06: Submit Contact Form with validation
+           FR-07: Register for Event/Program
+           FR-08: Use AI Chat Widget for instant support
+       1.2.2 Admin User Requirements
+           FR-09: Admin Login with JWT authentication
+           FR-10: View Admin Dashboard with analytics overview
+           FR-11: Manage Enquiries - list, view, update status, delete
+           FR-12: Reply to Enquiry via email
+           FR-13: Manage Services - create, read, update, delete, toggle active
+           FR-14: Manage Events - create, read, update, delete
+           FR-15: Manage Portfolio - create, read, update, delete, toggle active
+           FR-16: Manage Gallery - create, read, update, delete
+           FR-17: Manage Registrations - view, update status/notes, delete
+           FR-18: View Analytics Dashboard with charts and stats
+           FR-19: Admin Logout
+   1.3 Non-Functional Requirements
+       NFR-01: Security - Helmet HTTP headers, CORS policy, JWT auth
+       NFR-02: Performance - Rate limiting (200 req/15min global, 10 req/15min login)
+       NFR-03: Data Validation - express-validator on all inputs
+       NFR-04: Password Security - bcrypt hashing (12 rounds)
+       NFR-05: Responsive Design - mobile-first approach
+       NFR-06: SPA Navigation - client-side routing with hash fragments
+       NFR-07: Error Handling - sanitized error responses
+       NFR-08: Browser Compatibility - modern browsers (Chrome, Firefox, Safari, Edge)
+   1.4 Technical Requirements
+       TR-01: Backend - Node.js v18+, Express.js
+       TR-02: Database - MongoDB with Mongoose ODM
+       TR-03: Authentication - JSON Web Tokens (JWT)
+       TR-04: Email - Nodemailer with Gmail SMTP
+       TR-05: AI Chat - Google Gemini API integration
+       TR-06: Frontend - Vanilla HTML, CSS, JavaScript
+       TR-07: Security - Helmet, CORS, express-rate-limit
+       TR-08: Validation - express-validator
+   1.5 Expected Deliverables
+       D-01: Fully functional web application
+       D-02: Admin dashboard with CRUD operations
+       D-03: Public-facing website with all pages
+       D-04: AI chat widget with Gemini integration
+       D-05: Email reply system for enquiries
+       D-06: Analytics dashboard with charts
+       D-07: Complete API documentation
+       D-08: Deployment-ready codebase
+   1.6 Client Sign-Off
+       [Insert Client Approval Signature and Date]
+
+------------------------------------------------------------------------
+
+2. Planning Documentation
+   2.1 Project Schedule
+       2.1.1 Phase 1: Planning and Requirements (Week 1-2)
+           Task 1.1: Client meeting and requirements gathering
+           Task 1.2: Document functional and non-functional requirements
+           Task 1.3: Create project schedule
+           Task 1.4: Client sign-off on requirements
+       2.1.2 Phase 2: Design and Architecture (Week 3-4)
+           Task 2.1: System architecture design
+           Task 2.2: Database schema design
+           Task 2.3: API endpoint design
+           Task 2.4: Frontend wireframes and UI design
+           Task 2.5: UML diagrams (use case, sequence, ER)
+       2.1.3 Phase 3: Backend Development (Week 5-8)
+           Task 3.1: Express.js server setup with middleware
+           Task 3.2: MongoDB connection and Mongoose models
+           Task 3.3: Admin authentication system (JWT, bcrypt)
+           Task 3.4: Enquiry CRUD API with email reply
+           Task 3.5: Service CRUD API
+           Task 3.6: Event CRUD API
+           Task 3.7: Portfolio CRUD API
+           Task 3.8: Gallery CRUD API
+           Task 3.9: Registration CRUD API
+           Task 3.10: Stats/Analytics API
+           Task 3.11: Chat proxy API with Gemini
+           Task 3.12: Input validation middleware
+           Task 3.13: Rate limiting and security middleware
+       2.1.4 Phase 4: Frontend Development (Week 9-12)
+           Task 4.1: HTML structure and navigation
+           Task 4.2: CSS styling with custom properties
+           Task 4.3: JavaScript SPA routing system
+           Task 4.4: Home page with hero and stats
+           Task 4.5: About page with company info
+           Task 4.6: Services page with dynamic listings
+           Task 4.7: Portfolio page with case studies
+           Task 4.8: Events and Gallery page
+           Task 4.9: Contact form with validation
+           Task 4.10: Registration form
+           Task 4.11: Admin login page
+           Task 4.12: Admin dashboard with tab navigation
+           Task 4.13: AI chat widget integration
+           Task 4.14: Toast notification system
+       2.1.5 Phase 5: Testing and Evaluation (Week 13-14)
+           Task 5.1: Unit testing of API endpoints
+           Task 5.2: Integration testing
+           Task 5.3: User acceptance testing
+           Task 5.4: Performance testing
+           Task 5.5: Security testing
+           Task 5.6: Bug fixing and refinements
+       2.1.6 Phase 6: Deployment and Documentation (Week 15-16)
+           Task 6.1: Production environment setup
+           Task 6.2: Database seeding script
+           Task 6.3: Environment configuration
+           Task 6.4: Deployment to hosting platform
+           Task 6.5: Final documentation and portfolio report
+   2.2 Gantt Chart
+       [Insert Gantt Chart]
+   2.3 Effort Allocation
+       [Insert Effort Allocation Table]
+   2.4 Revised Schedule
+       2.4.1 Changes Made
+       2.4.2 Impact Analysis
+       2.4.3 Lessons Learned
+
+------------------------------------------------------------------------
+
+3. Client Contact Record Sheet
+   3.1 Meeting 1 - Project Kickoff
+       Date: [Insert Date]
+       Location: [Insert Location]
+       Attendees: [Insert Names]
+       Agenda: Requirements gathering, project scope
+       Action Points:
+           - [Insert Action Point 1]
+           - [Insert Action Point 2]
+           - [Insert Action Point 3]
+       Client Signature: _________________
+       Student Signature: _________________
+   3.2 Meeting 2 - Design Review
+       Date: [Insert Date]
+       Location: [Insert Location]
+       Attendees: [Insert Names]
+       Agenda: System design, database schema, API structure
+       Action Points:
+           - [Insert Action Point 1]
+           - [Insert Action Point 2]
+           - [Insert Action Point 3]
+       Client Signature: _________________
+       Student Signature: _________________
+   3.3 Meeting 3 - Progress Update and Testing
+       Date: [Insert Date]
+       Location: [Insert Location]
+       Attendees: [Insert Names]
+       Agenda: Development progress, testing results, feedback
+       Action Points:
+           - [Insert Action Point 1]
+           - [Insert Action Point 2]
+           - [Insert Action Point 3]
+       Client Signature: _________________
+       Student Signature: _________________
+
+------------------------------------------------------------------------
+
+4. Methodology
+   4.1 Project Methodology Selection
+       4.1.1 Agile Scrum Approach
+       4.1.2 Justification for Agile over Waterfall
+       4.1.3 Sprint Planning and Execution
+   4.2 Development Practices
+       4.2.1 Iterative Development
+       4.2.2 Continuous Integration
+       4.2.3 Version Control Strategy
+   4.3 Tools and Technologies
+       4.3.1 Backend: Node.js, Express.js, MongoDB, Mongoose
+       4.3.2 Frontend: HTML, CSS, JavaScript
+       4.3.3 Authentication: JWT, bcrypt
+       4.3.4 Email: Nodemailer, Gmail SMTP
+       4.3.5 AI Integration: Google Gemini API
+       4.3.6 Security: Helmet, CORS, Rate Limiting
+   4.4 Quality Assurance
+       4.4.1 Code Review Practices
+       4.4.2 Testing Strategy
+       4.4.3 Bug Tracking and Resolution
+   4.5 Client Communication
+       4.5.1 Regular Meeting Schedule
+       4.5.2 Progress Reporting
+       4.5.3 Feedback Integration
+   4.6 Critical Reflection on Methodology
+       4.6.1 What Worked Well
+       4.6.2 Challenges Faced
+       4.6.3 Improvements for Future Projects
+
+------------------------------------------------------------------------
+
+5. Solution Design Documentation
+   5.1 System Architecture
+       5.1.1 High-Level Architecture Diagram
+           [Insert System Architecture Diagram]
+       5.1.2 Client Layer - Browser
+       5.1.3 Server Layer - Express.js
+       5.1.4 Data Layer - MongoDB
+       5.1.5 External Services - Gemini API, Gmail SMTP
+   5.2 Database Design
+       5.2.1 Entity Relationship Diagram
+           [Insert ER Diagram]
+       5.2.2 Admin Model Schema
+           Fields: username, email, password, timestamps
+       5.2.3 Enquiry Model Schema
+           Fields: name, email, phone, companyName, country, jobTitle, jobDetails, status, timestamps
+       5.2.4 Service Model Schema
+           Fields: name, icon, description, price, features, category, active, timestamps
+       5.2.5 Event Model Schema
+           Fields: name, description, date, time, status, registrationOpen, location, image, timestamps
+       5.2.6 Portfolio Model Schema
+           Fields: name, icon, description, client, category, tags, stats, active, timestamps
+       5.2.7 Gallery Model Schema
+           Fields: title, imageUrl, description, category, event (ref), timestamps
+       5.2.8 Registration Model Schema
+           Fields: name, email, phone, program, status, notes, timestamps
+   5.3 API Design
+       5.3.1 Authentication API
+           POST /api/auth/login
+           POST /api/auth/register
+           GET /api/auth/me
+       5.3.2 Enquiries API
+           POST /api/enquiries (public)
+           GET /api/enquiries (admin)
+           GET /api/enquiries/:id (admin)
+           PATCH /api/enquiries/:id/status (admin)
+           POST /api/enquiries/:id/reply (admin)
+           DELETE /api/enquiries/:id (admin)
+       5.3.3 Services API
+           GET /api/services/public
+           GET /api/services (admin)
+           POST /api/services (admin)
+           PUT /api/services/:id (admin)
+           DELETE /api/services/:id (admin)
+       5.3.4 Events API
+           GET /api/events/public
+           GET /api/events (admin)
+           POST /api/events (admin)
+           PUT /api/events/:id (admin)
+           DELETE /api/events/:id (admin)
+       5.3.5 Portfolio API
+           GET /api/portfolio/public
+           GET /api/portfolio (admin)
+           POST /api/portfolio (admin)
+           PUT /api/portfolio/:id (admin)
+           DELETE /api/portfolio/:id (admin)
+       5.3.6 Gallery API
+           GET /api/gallery/public
+           GET /api/gallery (admin)
+           POST /api/gallery (admin)
+           PUT /api/gallery/:id (admin)
+           DELETE /api/gallery/:id (admin)
+       5.3.7 Registrations API
+           POST /api/registrations (public)
+           GET /api/registrations (admin)
+           PUT /api/registrations/:id (admin)
+           DELETE /api/registrations/:id (admin)
+       5.3.8 Stats API
+           GET /api/stats (admin)
+       5.3.9 Chat API
+           POST /api/chat (public)
+       5.3.10 Health Check API
+           GET /api/health
+   5.4 Frontend Design
+       5.4.1 Site Map
+           [Insert Site Map]
+       5.4.2 Navigation Structure
+       5.4.3 Page Layouts
+           Home Page Layout
+           About Page Layout
+           Services Page Layout
+           Portfolio Page Layout
+           Events and Gallery Page Layout
+           Contact Page Layout
+           Registration Page Layout
+           Admin Dashboard Layout
+       5.4.4 CSS Design System
+           Custom Properties (Colors, Typography, Spacing)
+           Component Styles (Cards, Buttons, Forms, Tables)
+           Responsive Breakpoints
+       5.4.5 JavaScript Architecture
+           SPA Routing System
+           API Communication
+           State Management (localStorage)
+           Toast Notification System
+   5.5 Security Design
+       5.5.1 Authentication Flow
+           [Insert Authentication Sequence Diagram]
+       5.5.2 JWT Token Management
+       5.5.3 Password Hashing (bcrypt)
+       5.5.4 Rate Limiting Strategy
+       5.5.5 CORS Configuration
+       5.5.6 Input Validation
+       5.5.7 Helmet HTTP Headers
+   5.6 Chat Widget Design
+       5.6.1 User Interaction Flow
+       5.6.2 Gemini API Integration
+       5.6.3 Message Format Conversion
+   5.7 Email System Design
+       5.7.1 Nodemailer Configuration
+       5.7.2 Email Template Design
+       5.7.3 Reply Workflow
+
+------------------------------------------------------------------------
+
+6. Testing and Evaluation
+   6.1 Testing Methodology
+       6.1.1 Unit Testing
+       6.1.2 Integration Testing
+       6.1.3 User Acceptance Testing (UAT)
+       6.1.4 Performance Testing
+       6.1.5 Security Testing
+   6.2 Functional Testing
+       6.2.1 Public User Requirements Testing
+           [Insert Test Cases for FR-01 to FR-08]
+       6.2.2 Admin User Requirements Testing
+           [Insert Test Cases for FR-09 to FR-19]
+   6.3 Non-Functional Testing
+       6.3.1 Security Testing Results
+           Helmet headers verification
+           CORS policy testing
+           JWT authentication testing
+           Rate limiting verification
+           Input validation testing
+       6.3.2 Performance Testing Results
+           API response times
+           Database query performance
+           Concurrent user handling
+       6.3.3 Usability Testing Results
+           Navigation testing
+           Form usability
+           Mobile responsiveness
+       6.3.4 Compatibility Testing Results
+           Browser compatibility
+           Device compatibility
+   6.4 Test Results Summary
+       6.4.1 Test Case Results Table
+           [Insert Test Results Table]
+       6.4.2 Bug Log
+           [Insert Bug Log]
+       6.4.3 Bug Resolution Status
+   6.5 Evaluation Against Requirements
+       6.5.1 Functional Requirements Evaluation
+           [Insert Requirements Traceability Matrix]
+       6.5.2 Non-Functional Requirements Evaluation
+       6.5.3 Overall System Evaluation
+   6.6 User Feedback
+       6.6.1 Feedback Collection Method
+       6.6.2 Feedback Summary
+       6.6.3 Improvements Implemented
+
+------------------------------------------------------------------------
+
+7. Technical Deployment of the Solution
+   7.1 Technical Requirements
+       7.1.1 Server Requirements
+           Node.js v18 or later
+           npm package manager
+           Sufficient disk space and memory
+       7.1.2 Database Requirements
+           MongoDB instance (local or cloud Atlas)
+           Network connectivity
+       7.1.3 External Service Requirements
+           Google Gemini API key
+           Gmail account with app password
+       7.1.4 Environment Variables
+           PORT
+           MONGO_URI
+           JWT_SECRET
+           GEMINI_API_KEY
+           GEMINI_MODEL
+           EMAIL_USER
+           EMAIL_PASS
+   7.2 Installation Procedures
+       7.2.1 Clone Repository
+       7.2.2 Install Backend Dependencies
+           cd ai-solutions-updated/backend
+           npm install
+       7.2.3 Configure Environment Variables
+           Create .env file
+           Set all required variables
+       7.2.4 Seed Database
+           npm run seed
+       7.2.5 Start Development Server
+           npm run dev
+   7.3 Deployment Process
+       7.3.1 Production Environment Setup
+       7.3.2 MongoDB Atlas Configuration
+       7.3.3 Environment Variable Configuration
+       7.3.4 Server Deployment
+       7.3.5 Domain and SSL Configuration
+   7.4 Post-Deployment Verification
+       7.4.1 Health Check Endpoint
+       7.4.2 API Endpoint Testing
+       7.4.3 Frontend Accessibility
+       7.4.4 Admin Dashboard Access
+       7.4.5 Chat Widget Functionality
+       7.4.6 Email System Verification
+   7.5 Screencast
+       [Insert Screencast URL or Embed]
+       7.5.1 Application Walkthrough
+       7.5.2 Admin Dashboard Demo
+       7.5.3 Chat Widget Demo
+       7.5.4 Email Reply Demo
+
+------------------------------------------------------------------------
+
+8. Critical Reflection
+   8.1 Planning and Methodology Reflection
+       8.1.1 Effectiveness of Agile Scrum
+       8.1.2 Sprint Planning Accuracy
+       8.1.3 Time Management Evaluation
+       8.1.4 Task Prioritization Effectiveness
+   8.2 Technical Implementation Reflection
+       8.2.1 Technology Stack Choices
+           Node.js and Express.js evaluation
+           MongoDB evaluation
+           Vanilla JavaScript evaluation
+       8.2.2 Architecture Decisions
+           Monolithic vs microservices
+           SPA routing approach
+           State management strategy
+       8.2.3 Security Implementation
+           JWT implementation evaluation
+           Rate limiting effectiveness
+           Input validation approach
+   8.3 Client Engagement Reflection
+       8.3.1 Communication Effectiveness
+       8.3.2 Requirement Changes Management
+       8.3.3 Feedback Integration
+   8.4 Challenges and Solutions
+       8.4.1 Technical Challenges
+       8.4.2 Time Management Challenges
+       8.4.3 Learning Curve Challenges
+   8.5 Lessons Learned
+       8.5.1 What Went Well
+       8.5.2 What Could Be Improved
+       8.5.3 Skills Developed
+   8.6 Future Improvements
+       8.6.1 Feature Enhancements
+       8.6.2 Technical Improvements
+       8.6.3 Process Improvements
+   8.7 Impact on Professional Practice
+       8.7.1 How This Project Informs Future Work
+       8.7.2 Adaptations to Client Project Approach
+       8.7.3 Continuous Learning Plan
+
+------------------------------------------------------------------------
+
+References
+   [Insert References in Harvard/APA format]
+
+------------------------------------------------------------------------
+
+Appendices
+   Appendix A: Full Source Code
+       A.1 server.js
+       A.2 models/Admin.js
+       A.3 models/Enquiry.js
+       A.4 models/Service.js
+       A.5 models/Event.js
+       A.6 models/Portfolio.js
+       A.7 models/Gallery.js
+       A.8 models/Registration.js
+       A.9 routes/auth.js
+       A.10 routes/enquiries.js
+       A.11 routes/services.js
+       A.12 routes/events.js
+       A.13 routes/portfolio.js
+       A.14 routes/gallery.js
+       A.15 routes/registrations.js
+       A.16 routes/stats.js
+       A.17 routes/chat.js
+       A.18 middleware/auth.js
+       A.19 middleware/validate.js
+       A.20 sendEmail.js
+       A.21 seed.js
+       A.22 frontend/index.html
+   Appendix B: API Documentation
+   Appendix C: Database Schema Scripts
+   Appendix D: Environment Configuration
+   Appendix E: Client Meeting Minutes
+   Appendix F: User Feedback Forms
+   Appendix G: Test Cases and Results
+   Appendix H: Deployment Screenshots

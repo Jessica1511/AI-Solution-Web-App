@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit or share these
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

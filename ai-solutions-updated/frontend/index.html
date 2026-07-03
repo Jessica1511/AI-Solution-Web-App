@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Solutions Ltd — Intelligent Systems for a Smarter World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #2d1b2e;
+      --ink-60: rgba(45,27,46,0.7);
+      --ink-20: rgba(45,27,46,0.12);
+      --surface: #fff8fc;
+      --white: #ffffff;
+      --pulse: #ff4fa3;
+      --pulse-dim: rgba(255,79,163,0.12);
+      --pulse-glow: rgba(255,79,163,0.35);
+      --amber: #ff80bf;
+      --crimson: #ff3366;
+      --navy: #4a234a;
+      --r: 10px;
+      --r-lg: 18px;
+      --ff-display: 'Syne', sans-serif;
+      --ff-body: 'Inter', sans-serif;
+      --ff-mono: 'JetBrains Mono', monospace;
+      --nav-h: 68px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); background: var(--surface); color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    .page { display: none; animation: fadeUp 0.35s ease both; }
+    .page.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      background: rgba(245,244,240,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--ink-20);
+      display: flex; align-items: center;
+      padding: 0 clamp(1.25rem, 5vw, 3rem);
+      gap: 2rem;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; font-family: var(--ff-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .nav-brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pulse); box-shadow: 0 0 0 4px var(--pulse-dim); flex-shrink: 0; animation: pulse-ring 2.5s ease infinite; }
+    @keyframes pulse-ring { 0%,100% { box-shadow: 0 0 0 4px var(--pulse-dim); } 50% { box-shadow: 0 0 0 8px transparent; } }
+    .nav-links { display: flex; gap: 0.25rem; list-style: none; flex: 1; }
+    .nav-links a { padding: 6px 14px; border-radius: 6px; font-size: 0.875rem; font-weight: 500; color: var(--ink-60); transition: all 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); background: var(--ink-20); }
+    .nav-cta { margin-left: auto; padding: 8px 20px; border-radius: 8px; background: var(--ink); color: var(--white); font-size: 0.875rem; font-weight: 600; transition: background 0.2s, transform 0.15s; white-space: nowrap; }
+    .nav-cta:hover { background: var(--navy); transform: translateY(-1px); }
+    .nav-admin-btn { padding: 7px 16px; border-radius: 8px; border: 1.5px solid var(--ink-20); font-size: 0.8rem; font-weight: 600; color: var(--ink-60); transition: all 0.2s; }
+    .nav-admin-btn:hover { border-color: var(--ink); color: var(--ink); }
+    main { padding-top: var(--nav-h); }
+    .section { padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 6vw, 5rem); }
+    .section-label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--ff-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-60); margin-bottom: 1rem; }
+    .section-label::before { content: ''; display: block; width: 20px; height: 1.5px; background: var(--pulse); }
+    h1,h2,h3 { font-family: var(--ff-display); letter-spacing: -0.03em; }
+    .section-title { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.1; }
+    .section-sub { font-size: 1.05rem; color: var(--ink-60); line-height: 1.65; max-width: 52ch; margin-top: 0.75rem; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: var(--r); font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+    .btn-primary { background: var(--ink); color: var(--white); }
+    .btn-primary:hover { background: var(--navy); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,10,15,0.18); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink-20); }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--ink-20); }
+    .btn-pulse { background: var(--pulse); color: var(--ink); }
+    .btn-pulse:hover { box-shadow: 0 0 0 8px var(--pulse-dim); transform: translateY(-2px); }
+    .card { background: var(--white); border-radius: var(--r-lg); border: 1px solid var(--ink-20); padding: 2rem; transition: box-shadow 0.25s, transform 0.25s; }
+    .card:hover { box-shadow: 0 12px 40px rgba(10,10,15,0.08); transform: translateY(-3px); }
+    .hero { min-height: calc(100vh - var(--nav-h)); display: flex; align-items: center; padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 6vw, 5rem); position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 60% 60% at 75% 50%, var(--pulse-dim) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 20% 80%, rgba(244,165,53,0.08) 0%, transparent 60%); }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; background: var(--white); border: 1px solid var(--ink-20); border-radius: 100px; padding: 6px 16px 6px 8px; font-family: var(--ff-mono); font-size: 0.78rem; font-weight: 500; color: var(--ink-60); margin-bottom: 2rem; }
+    .hero-eyebrow .live-badge { display: flex; align-items: center; gap: 6px; background: var(--pulse); border-radius: 100px; padding: 3px 10px; color: var(--ink); font-weight: 600; }
+    .hero-eyebrow .live-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); flex-shrink: 0; }
+    .hero h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 1.0; letter-spacing: -0.04em; margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+    .hero-desc { font-size: 1.1rem; color: var(--ink-60); line-height: 1.7; max-width: 50ch; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-stats { display: flex; gap: 2.5rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--ink-20); flex-wrap: wrap; }
+    .hero-stat-num { font-family: var(--ff-display); font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--ink); }
+    .hero-stat-num span { color: var(--pulse); }
+    .hero-stat-label { font-size: 0.8rem; color: var(--ink-60); margin-top: 4px; }
+    .about-strip { background: var(--navy); color: var(--white); padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 6vw, 5rem); }
+    .about-strip .section-label { color: rgba(255,255,255,0.5); }
+    .about-strip .section-label::before { background: var(--pulse); }
+    .about-strip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    @media (max-width: 700px) { .about-strip-grid { grid-template-columns: 1fr; } }
+    .about-strip h2 { color: var(--white); font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+    .about-strip p { color: rgba(255,255,255,0.65); line-height: 1.7; margin-top: 1rem; }
+    .about-stat-row { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+    .about-stat { border-left: 3px solid var(--pulse); padding-left: 1rem; }
+    .about-stat strong { font-family: var(--ff-display); font-size: 1.8rem; font-weight: 800; color: var(--white); display: block; }
+    .about-stat span { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+    .service-card { position: relative; overflow: hidden; }
+    .service-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--pulse-dim); border: 1px solid var(--pulse-glow); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem; }
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.875rem; color: var(--ink-60); line-height: 1.6; }
+    .service-card .tag { display: inline-block; margin-top: 1rem; font-family: var(--ff-mono); font-size: 0.7rem; background: var(--pulse-dim); color: var(--ink-60); padding: 3px 10px; border-radius: 100px; }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+    .portfolio-card { overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
+    .portfolio-card:focus-visible { outline: 2px solid var(--pulse); outline-offset: 3px; }
+    .portfolio-thumb { height: 160px; border-radius: 10px; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: linear-gradient(135deg, var(--navy), #2a2a50); }
+    .portfolio-card h3 { font-size: 1rem; font-weight: 700; }
+    .portfolio-card p { font-size: 0.85rem; color: var(--ink-60); margin-top: 0.4rem; line-height: 1.55; }
+    .portfolio-card-more { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--ink-20); font-size: 0.78rem; font-weight: 700; color: var(--pulse); display: flex; align-items: center; gap: 6px; font-family: var(--ff-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+    .portfolio-card-more span { transition: transform 0.2s; }
+    .portfolio-card:hover .portfolio-card-more span { transform: translateX(4px); }
+    /* Portfolio detail modal */
+    .pf-modal-thumb { width: 64px; height: 64px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: linear-gradient(135deg, var(--navy), #2a2a50); margin-bottom: 1.25rem; }
+    .pf-modal-summary { font-size: 0.92rem; color: var(--ink); line-height: 1.65; margin: 1rem 0 1.4rem; }
+    .pf-modal-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin-bottom: 1.4rem; }
+    .pf-stat { background: var(--surface); border: 1px solid var(--ink-20); border-radius: var(--r); padding: 0.85rem 1rem; }
+    .pf-stat .pf-stat-num { font-family: var(--ff-display); font-size: 1.3rem; font-weight: 800; color: var(--pulse); line-height: 1.1; }
+    .pf-stat .pf-stat-lbl { font-size: 0.7rem; color: var(--ink-60); margin-top: 4px; }
+    .tech-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+    .badge { font-family: var(--ff-mono); font-size: 0.68rem; padding: 3px 9px; border-radius: 5px; background: var(--ink-20); color: var(--ink-60); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+    .testimonial-card { border-left: 3px solid var(--pulse); }
+    .testimonial-text { font-size: 0.95rem; line-height: 1.7; color: var(--ink-60); margin-bottom: 1.25rem; }
+    .testimonial-text::before { content: '"'; font-size: 2rem; color: var(--pulse); line-height: 0; vertical-align: -0.4rem; margin-right: 4px; }
+    .testimonial-author strong { font-size: 0.9rem; display: block; }
+    .testimonial-author span { font-size: 0.8rem; color: var(--ink-60); }
+    .cta-band { background: var(--ink); color: var(--white); padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 6vw, 5rem); display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .cta-band h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); max-width: 40ch; }
+    .cta-band h2 em { font-style: normal; color: var(--pulse); }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    @media (max-width: 700px) { .mission-grid { grid-template-columns: 1fr; } }
+    .mission-grid p { color: var(--ink-60); line-height: 1.75; margin-top: 0.75rem; }
+    .values-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .values-list li { display: flex; gap: 12px; align-items: flex-start; padding: 1rem; background: var(--white); border-radius: var(--r); border: 1px solid var(--ink-20); }
+    .values-list li .val-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .values-list li strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+    .values-list li span { font-size: 0.82rem; color: var(--ink-60); }
+    .team-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; }
+    @media (max-width: 600px) { .team-stats { grid-template-columns: repeat(2, 1fr); } }
+    .team-stat-card { text-align: center; padding: 2rem 1rem; background: var(--white); border-radius: var(--r-lg); border: 1px solid var(--ink-20); }
+    .team-stat-card .num { font-family: var(--ff-display); font-size: 2.5rem; font-weight: 800; color: var(--pulse); line-height: 1; }
+    .team-stat-card .lbl { font-size: 0.8rem; color: var(--ink-60); margin-top: 6px; }
+    .services-full-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .service-full-card { padding: 2rem 2rem 1.75rem; }
+    .service-full-card .service-icon { width: 52px; height: 52px; font-size: 1.5rem; }
+    .service-full-card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+    .service-full-card p { font-size: 0.88rem; color: var(--ink-60); line-height: 1.65; }
+    .service-full-card ul { margin-top: 1rem; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .service-full-card ul li { font-size: 0.82rem; color: var(--ink-60); display: flex; gap: 8px; align-items: flex-start; }
+    .service-full-card ul li::before { content: '→'; color: var(--pulse); font-weight: 700; flex-shrink: 0; }
+    .portfolio-full-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .events-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 3rem; }
+    .event-card { display: flex; gap: 1.75rem; align-items: flex-start; flex-wrap: wrap; }
+    .event-date { min-width: 72px; text-align: center; background: var(--navy); color: var(--white); border-radius: var(--r); padding: 0.75rem 1rem; flex-shrink: 0; }
+    .event-date .day { font-family: var(--ff-display); font-size: 2rem; font-weight: 800; line-height: 1; }
+    .event-date .mon { font-family: var(--ff-mono); font-size: 0.75rem; color: var(--pulse); margin-top: 4px; }
+    .event-info h3 { font-size: 1rem; font-weight: 700; }
+    .event-info p { font-size: 0.85rem; color: var(--ink-60); margin-top: 0.35rem; line-height: 1.55; }
+    .event-meta { display: flex; gap: 1rem; margin-top: 0.6rem; flex-wrap: wrap; }
+    .event-meta span { font-family: var(--ff-mono); font-size: 0.72rem; color: var(--ink-60); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 3rem; }
+    .gallery-item { aspect-ratio: 4/3; border-radius: var(--r); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; background: linear-gradient(135deg, var(--navy), #2a2a50); overflow: hidden; transition: transform 0.25s; }
+    .gallery-item:hover { transform: scale(1.03); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+    @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-info-block { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+    .contact-info-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem; background: var(--white); border-radius: var(--r); border: 1px solid var(--ink-20); }
+    .contact-info-item .icon { font-size: 1.25rem; flex-shrink: 0; }
+    .contact-info-item strong { font-size: 0.85rem; display: block; }
+    .contact-info-item span { font-size: 0.82rem; color: var(--ink-60); }
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--ink-60); letter-spacing: 0.04em; text-transform: uppercase; font-family: var(--ff-mono); }
+    .field input, .field select, .field textarea { padding: 11px 14px; background: var(--white); border: 1.5px solid var(--ink-20); border-radius: var(--r); font-family: var(--ff-body); font-size: 0.9rem; color: var(--ink); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--pulse); box-shadow: 0 0 0 3px var(--pulse-dim); }
+    .field textarea { resize: vertical; min-height: 110px; }
+    .form-msg { padding: 12px 16px; border-radius: var(--r); font-size: 0.875rem; display: none; }
+    .form-msg.success { background: rgba(74,227,160,0.15); color: #1a7a52; display: block; }
+    .form-msg.error { background: rgba(232,68,90,0.1); color: #b81c30; display: block; }
+    .login-wrap { min-height: calc(100vh - var(--nav-h)); display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .login-card { width: 100%; max-width: 420px; background: var(--white); border: 1px solid var(--ink-20); border-radius: var(--r-lg); padding: 2.5rem; }
+    .login-card h2 { font-size: 1.6rem; }
+    .login-card p { font-size: 0.875rem; color: var(--ink-60); margin-top: 0.35rem; margin-bottom: 2rem; }
+    .admin-bar { background: var(--navy); color: var(--white); padding: 1.25rem clamp(1.25rem, 6vw, 5rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .admin-bar h2 { font-family: var(--ff-display); font-size: 1.3rem; }
+    .admin-bar .admin-user { font-family: var(--ff-mono); font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+    .btn-logout { padding: 7px 16px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,0.2); font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.7); transition: all 0.2s; }
+    .btn-logout:hover { border-color: var(--crimson); color: var(--crimson); }
+    .admin-content { padding: 2rem clamp(1.25rem, 6vw, 5rem) 4rem; }
+    .stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+    @media (max-width: 800px) { .stat-cards { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card { background: var(--white); border: 1px solid var(--ink-20); border-radius: var(--r-lg); padding: 1.5rem; }
+    .stat-card .s-label { font-family: var(--ff-mono); font-size: 0.72rem; color: var(--ink-60); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .stat-card .s-num { font-family: var(--ff-display); font-size: 2.4rem; font-weight: 800; line-height: 1; }
+    .stat-card .s-num.c-new { color: var(--amber); }
+    .stat-card .s-num.c-prog { color: #4A9EE3; }
+    .stat-card .s-num.c-done { color: var(--pulse); }
+    .admin-tabs { display: none; }
+    .admin-tab { padding: 8px 18px; border-radius: 8px 8px 0 0; font-size: 0.875rem; font-weight: 600; color: var(--ink-60); transition: all 0.2s; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .admin-tab.active { color: var(--ink); border-bottom-color: var(--pulse); background: transparent; }
+    .admin-tab:hover { color: var(--ink); }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    /* Admin sidebar layout */
+    .admin-layout { display: flex; align-items: flex-start; gap: 0; }
+    .admin-sidebar { width: 230px; flex-shrink: 0; background: var(--white); border-right: 1px solid var(--ink-20); padding: 1.5rem 0.85rem; position: sticky; top: var(--nav-h); align-self: stretch; display: flex; flex-direction: column; gap: 2px; min-height: calc(100vh - var(--nav-h)); }
+    .admin-side-link { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 11px 14px; border-radius: var(--r); font-size: 0.875rem; font-weight: 600; color: var(--ink-60); border-left: 3px solid transparent; transition: all 0.18s; }
+    .admin-side-link .icn { font-size: 1rem; line-height: 1; width: 1.2em; flex-shrink: 0; }
+    .admin-side-link:hover { background: var(--surface); color: var(--ink); }
+    .admin-side-link.active { background: var(--pulse-dim); color: var(--pulse); border-left-color: var(--pulse); }
+    .admin-main { flex: 1; min-width: 0; }
+    .admin-main .admin-content { padding: 2rem clamp(1.25rem, 4vw, 3rem) 4rem; }
+    @media (max-width: 860px) {
+      .admin-layout { flex-direction: column; }
+      .admin-sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; position: static; min-height: 0; border-right: none; border-bottom: 1px solid var(--ink-20); }
+      .admin-side-link { width: auto; border-left: none; border-bottom: 3px solid transparent; }
+      .admin-side-link.active { border-left-color: transparent; border-bottom-color: var(--pulse); }
+    }
+    /* Admin forms (Events / Services / Portfolio / Gallery) */
+    .admin-form { background: var(--white); border: 1px solid var(--ink-20); border-radius: var(--r-lg); padding: 1.75rem; max-width: 640px; }
+    .admin-form h3 { margin-bottom: 1.25rem; }
+    .admin-form-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .admin-form-row > * { flex: 1 1 200px; }
+    .admin-form input[type="text"],
+    .admin-form input[type="date"],
+    .admin-form input[type="number"],
+    .admin-form textarea,
+    .admin-form select { width: 100%; padding: 11px 14px; background: var(--surface); border: 1.5px solid var(--ink-20); border-radius: var(--r); font-family: var(--ff-body); font-size: 0.9rem; color: var(--ink); outline: none; transition: border-color 0.2s, box-shadow 0.2s; margin-bottom: 1rem; display: block; }
+    .admin-form textarea { resize: vertical; min-height: 110px; font-family: var(--ff-mono); font-size: 0.85rem; }
+    .admin-form input:focus, .admin-form textarea:focus, .admin-form select:focus { border-color: var(--pulse); box-shadow: 0 0 0 3px var(--pulse-dim); background: var(--white); }
+    .admin-form input::placeholder, .admin-form textarea::placeholder { color: var(--ink-60); }
+    .admin-form input[type="file"] { width: 100%; font-size: 0.82rem; color: var(--ink-60); padding: 10px 14px; background: var(--surface); border: 1.5px dashed var(--ink-20); border-radius: var(--r); margin-bottom: 1rem; }
+    .admin-form input[type="file"]::file-selector-button { padding: 7px 14px; border-radius: 7px; border: none; background: var(--ink); color: var(--white); font-weight: 600; font-size: 0.8rem; margin-right: 12px; cursor: pointer; }
+    .table-controls { display: flex; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; align-items: center; }
+    .filter-select { padding: 8px 12px; border: 1.5px solid var(--ink-20); border-radius: var(--r); font-size: 0.875rem; background: var(--white); color: var(--ink); outline: none; }
+    .filter-select:focus { border-color: var(--pulse); }
+    .table-wrap { overflow-x: auto; border-radius: var(--r-lg); border: 1px solid var(--ink-20); }
+    table { width: 100%; border-collapse: collapse; background: var(--white); }
+    th { text-align: left; padding: 12px 16px; font-family: var(--ff-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-60); border-bottom: 1px solid var(--ink-20); white-space: nowrap; }
+    td { padding: 13px 16px; font-size: 0.875rem; border-bottom: 1px solid var(--ink-20); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(245,244,240,0.6); }
+    .status-pill { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; }
+    .status-pill.new { background: rgba(244,165,53,0.15); color: #a16400; }
+    .status-pill.in-progress { background: rgba(74,158,227,0.15); color: #1b5ea0; }
+    .status-pill.resolved { background: rgba(74,227,160,0.15); color: #1a7a52; }
+    .tbl-actions { display: flex; gap: 6px; }
+    .tbl-btn { padding: 5px 11px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; border: 1.5px solid var(--ink-20); transition: all 0.15s; }
+    .tbl-btn:hover { border-color: var(--ink); background: var(--ink-20); }
+    .tbl-btn.danger { border-color: rgba(232,68,90,0.4); color: var(--crimson); }
+    .tbl-btn.danger:hover { background: rgba(232,68,90,0.08); border-color: var(--crimson); }
+    .tbl-btn.reply { border-color: rgba(37,99,235,0.4); color: #2563eb; }
+    .tbl-btn.reply:hover { background: rgba(37,99,235,0.08); border-color: #2563eb; }
+    .reply-modal-label { font-size:0.8rem; font-weight:600; color:var(--ink-60); text-transform:uppercase; letter-spacing:.05em; margin-bottom:0.35rem; display:block; }
+    .reply-textarea { width:100%; min-height:140px; border:1.5px solid var(--ink-20); border-radius:8px; padding:10px 12px; font-size:0.9rem; font-family:inherit; resize:vertical; transition:border-color .15s; box-sizing:border-box; }
+    .reply-textarea:focus { outline:none; border-color:#2563eb; }
+    .reply-input { width:100%; border:1.5px solid var(--ink-20); border-radius:8px; padding:9px 12px; font-size:0.9rem; font-family:inherit; transition:border-color .15s; box-sizing:border-box; }
+    .reply-input:focus { outline:none; border-color:#2563eb; }
+    .reply-to-badge { display:inline-flex; align-items:center; gap:6px; background:#f0f4ff; border:1px solid #c7d7fd; border-radius:20px; padding:4px 12px; font-size:0.82rem; color:#2563eb; margin-bottom:1.25rem; }
+    .pagination { display: flex; gap: 6px; margin-top: 1.25rem; align-items: center; }
+    .page-btn { padding: 6px 13px; border-radius: 7px; font-size: 0.82rem; font-weight: 600; border: 1.5px solid var(--ink-20); background: var(--white); transition: all 0.15s; color: var(--ink-60); }
+    .page-btn:hover, .page-btn.active { border-color: var(--pulse); color: var(--ink); background: var(--pulse-dim); }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 700px) { .analytics-grid { grid-template-columns: 1fr; } }
+    .analytics-card { background: var(--white); border: 1px solid var(--ink-20); border-radius: var(--r-lg); padding: 1.75rem; }
+    .analytics-card h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 1.25rem; }
+    .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; }
+    .bar-label { font-size: 0.78rem; color: var(--ink-60); min-width: 100px; }
+    .bar-track { flex: 1; height: 8px; background: var(--ink-20); border-radius: 100px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 100px; background: var(--pulse); transition: width 0.6s ease; }
+    .bar-count { font-family: var(--ff-mono); font-size: 0.75rem; color: var(--ink-60); min-width: 30px; text-align: right; }
+    
+.monthly-chart{
+    display:flex;
+    align-items:flex-end;
+    gap:12px;
+    height:220px;
+}
+
+.monthly-bar-wrap{
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+.monthly-bar{
+    width:32px;
+    min-height:4px;
+    background:#ff4fa3;
+    border-radius:8px 8px 0 0;
+    transition:0.3s;
+}
+
+.monthly-lbl{
+    margin-top:8px;
+    font-size:12px;
+}
+    .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,10,15,0.55); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--white); border-radius: var(--r-lg); max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2.25rem; position: relative; box-shadow: 0 24px 80px rgba(10,10,15,0.25); }
+    .modal-close { position: absolute; top: 1.25rem; right: 1.25rem; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--ink-20); font-size: 1.1rem; display: flex; align-items: center; justify-content: center; color: var(--ink-60); transition: all 0.15s; }
+    .modal-close:hover { border-color: var(--ink); color: var(--ink); }
+    .modal h3 { font-size: 1.25rem; margin-bottom: 0.35rem; }
+    .modal-meta { font-size: 0.8rem; color: var(--ink-60); margin-bottom: 1.5rem; }
+    .detail-row { display: flex; gap: 0.75rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .detail-key { font-family: var(--ff-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--ink-60); min-width: 90px; padding-top: 1px; }
+    .detail-val { font-size: 0.875rem; flex: 1; line-height: 1.55; }
+    .status-update-row { display: flex; gap: 0.75rem; align-items: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--ink-20); }
+    .spinner { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink-20); border-top-color: var(--ink); animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-row td { text-align: center; padding: 3rem; color: var(--ink-60); }
+    .toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 300; display: flex; flex-direction: column; gap: 8px; }
+    .toast { padding: 12px 20px; border-radius: 10px; font-size: 0.875rem; font-weight: 500; background: var(--ink); color: var(--white); box-shadow: 0 8px 28px rgba(10,10,15,0.25); animation: slideIn 0.3s ease; display: flex; align-items: center; gap: 10px; }
+    .toast.success { background: #1a7a52; }
+    .toast.error { background: #b81c30; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    footer { background: var(--navy); color: rgba(255,255,255,0.6); padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 6vw, 5rem); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+    @media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .footer-brand { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 800; color: var(--white); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+    .footer-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pulse); }
+    footer p { font-size: 0.85rem; line-height: 1.65; }
+    footer h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); margin-bottom: 0.9rem; font-family: var(--ff-mono); }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    footer ul li a { font-size: 0.875rem; transition: color 0.15s; }
+    footer ul li a:hover { color: var(--white); }
+    .footer-bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.78rem; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 6px; cursor: pointer; margin-left: auto; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-cta { display: none; }
+      .nav-admin-btn { display: none; }
+      .nav-links { display: flex !important; position: fixed; top: var(--nav-h); left: 0; right: 0; background: rgba(245,244,240,0.97); backdrop-filter: blur(14px); border-bottom: 1px solid var(--ink-20); flex-direction: column; gap: 0; padding: 0.75rem 1.25rem 1.25rem; transform: translateY(-110%); transition: transform 0.3s ease; z-index: 99; }
+      .nav-links.mobile-open { transform: translateY(0); }
+      .nav-links a { padding: 10px 14px; display: block; }
+      .mobile-nav-footer { display: flex; gap: 0.75rem; padding: 0.75rem 14px 0; border-top: 1px solid var(--ink-20); margin-top: 0.25rem; }
+    }
+    @media (min-width: 769px) { .mobile-nav-footer { display: none; } }
+
+    /* ═══ CHATBOT STYLES ══════════════════════════════════════════ */
+    #chatbot-fab {
+      position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 400;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--pulse); color: #fff;
+      border: none; cursor: pointer;
+      box-shadow: 0 4px 24px var(--pulse-glow);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-size: 1.45rem;
+    }
+    #chatbot-fab:hover { transform: scale(1.08); box-shadow: 0 8px 32px var(--pulse-glow); }
+    #chatbot-fab .fab-badge {
+      position: absolute; top: -2px; right: -2px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #4AE3A0; border: 2px solid var(--surface);
+    }
+    #chatbot-window {
+      position: fixed; bottom: 5.25rem; right: 1.75rem; z-index: 400;
+      width: 370px; max-width: calc(100vw - 2rem);
+      height: 520px; max-height: calc(100vh - 8rem);
+      background: var(--white);
+      border-radius: 20px;
+      border: 1px solid var(--ink-20);
+      box-shadow: 0 20px 60px rgba(45,27,46,0.18);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.92) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s ease;
+      transform-origin: bottom right;
+    }
+    #chatbot-window.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+    .chat-header {
+      background: var(--navy);
+      padding: 1rem 1.1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+      flex-shrink: 0;
+    }
+    .chat-header-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--pulse);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .chat-header-info { flex: 1; }
+    .chat-header-info strong { color: #fff; font-family: var(--ff-display); font-size: 0.95rem; display: block; }
+    .chat-header-info span { color: rgba(255,255,255,0.55); font-size: 0.72rem; }
+    .chat-header-close {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7); font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s; flex-shrink: 0;
+    }
+    .chat-header-close:hover { border-color: var(--pulse); color: var(--pulse); }
+    .chat-messages {
+      flex: 1; overflow-y: auto; padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.75rem;
+      scroll-behavior: smooth;
+    }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--ink-20); border-radius: 4px; }
+    .chat-msg {
+      display: flex; gap: 8px; align-items: flex-end;
+      animation: msgIn 0.22s ease;
+    }
+    @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .chat-msg.user { flex-direction: row-reverse; }
+    .chat-msg-avatar {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; flex-shrink: 0;
+    }
+    .chat-msg.bot .chat-msg-avatar { background: var(--pulse-dim); color: var(--pulse); }
+    .chat-msg.user .chat-msg-avatar { background: var(--navy); color: #fff; font-size: 0.65rem; }
+    .chat-bubble {
+      max-width: 82%; padding: 9px 13px; border-radius: 14px;
+      font-size: 0.875rem; line-height: 1.55;
+    }
+    .chat-msg.bot .chat-bubble {
+      background: var(--surface); color: var(--ink);
+      border-radius: 14px 14px 14px 4px;
+      border: 1px solid var(--ink-20);
+    }
+    .chat-msg.user .chat-bubble {
+      background: var(--pulse); color: #fff;
+      border-radius: 14px 14px 4px 14px;
+    }
+    .chat-typing {
+      display: flex; gap: 4px; align-items: center; padding: 4px 2px;
+    }
+    .chat-typing span {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--pulse); opacity: 0.5;
+      animation: typingDot 1.2s ease infinite;
+    }
+    .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+    .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingDot { 0%,60%,100% { opacity: 0.3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+    .chat-quick-replies {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 0 1rem 0.5rem;
+    }
+    .chat-quick-btn {
+      padding: 5px 12px; border-radius: 100px;
+      border: 1.5px solid var(--pulse); color: var(--pulse);
+      font-size: 0.78rem; font-weight: 600;
+      background: var(--pulse-dim);
+      transition: all 0.15s;
+    }
+    .chat-quick-btn:hover { background: var(--pulse); color: #fff; }
+    .chat-input-row {
+      padding: 0.75rem 1rem; border-top: 1px solid var(--ink-20);
+      display: flex; gap: 8px; align-items: flex-end;
+      flex-shrink: 0;
+    }
+    #chat-input {
+      flex: 1; padding: 9px 13px;
+      border: 1.5px solid var(--ink-20); border-radius: 12px;
+      font-family: var(--ff-body); font-size: 0.875rem;
+      color: var(--ink); background: var(--surface);
+      outline: none; resize: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      min-height: 40px; max-height: 100px;
+      line-height: 1.4;
+    }
+    #chat-input:focus { border-color: var(--pulse); box-shadow: 0 0 0 3px var(--pulse-dim); }
+    #chat-send {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--pulse); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+      transition: background 0.15s, transform 0.15s;
+    }
+    #chat-send:hover { background: #e03d8f; transform: scale(1.05); }
+    #chat-send:disabled { background: var(--ink-20); transform: none; cursor: not-allowed; }
+    /* ==========================
+   REGISTRATION PAGE
+========================== */
+
+.registration-section{
+  padding:60px 20px;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.registration-form{
+  background:#ffffff;
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.form-row{
+  display:flex;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.field{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+.field label{
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:8px;
+  color:#0f172a;
+}
+
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  padding:14px;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  font-size:15px;
+  transition:all .3s ease;
+  background:#fff;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  outline:none;
+  border-color:#4AE3A0;
+  box-shadow:0 0 0 3px rgba(74,227,160,0.15);
+}
+
+.field textarea{
+  resize:vertical;
+  min-height:120px;
+}
+
+.registration-form .btn{
+  margin-top:15px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#4AE3A0;
+  color:#081120;
+  font-weight:700;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.registration-form .btn:hover{
+  transform:translateY(-2px);
+  opacity:.95;
+}
+
+.registration-info{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-bottom:30px;
+}
+
+.info-card{
+  background:#081120;
+  color:white;
+  padding:20px;
+  border-radius:16px;
+  text-align:center;
+}
+
+.info-card h3{
+  color:#4AE3A0;
+  margin-bottom:10px;
+}
+
+@media(max-width:768px){
+
+  .form-row{
+    flex-direction:column;
+  }
+
+  .registration-info{
+    grid-template-columns:1fr;
+  }
+
+  .registration-form{
+    padding:20px;
+  }
+
+}
+.admin-panel{
+  display:none;
+}
+
+.admin-panel.active{
+  display:block;
+}
+#chatbot-fab{
+    position:fixed !important;
+    right:25px !important;
+    bottom:25px !important;
+    z-index:99999 !important;
+    display:flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+}
+
+#chatbot-window{
+    z-index:99999 !important;
+}
+/* FEEDBACK SECTION */
+
+.feedback-section{
+    background:var(--surface);
+}
+
+.feedback-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+
+.feedback-card{
+    padding:30px;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+.feedback-card:hover{
+    transform:translateY(-8px);
+}
+
+.feedback-stars{
+    color:#FFD700;
+    font-size:1.3rem;
+    margin-bottom:15px;
+}
+
+.feedback-card p{
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.feedback-card h4{
+    color:var(--pulse);
+    margin-bottom:5px;
+}
+
+.feedback-card span{
+    color:var(--ink-60);
+    font-size:0.9rem;
+}
+
+.feedback-form-wrapper{
+    margin-top:60px;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.feedback-form-title{
+    text-align:center;
+    margin-bottom:25px;
+}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand" onclick="showPage('home')" style="cursor:pointer">
+    <div class="dot"></div>
+    AI-Solutions
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home');closeMobileNav()" data-page="home">Home</a></li>
+    <li><a href="#" onclick="showPage('about');closeMobileNav()" data-page="about">About</a></li>
+    <li><a href="#" onclick="showPage('services');closeMobileNav()" data-page="services">Services</a></li>
+    <li><a href="#" onclick="showPage('portfolio');closeMobileNav()" data-page="portfolio">Portfolio</a></li>
+    <li><a href="#" onclick="showPage('events');closeMobileNav()" data-page="events">Events & Gallery</a></li>
+    <li><a href="#" onclick="showPage('contact');closeMobileNav()" data-page="contact">Contact</a></li>
+  </ul>
+ 
+  <button class="btn nav-cta" onclick="showPage('contact')">Get in Touch</button>
+  <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+  <button onclick="showPage('registration')">
+  Registration
+</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="live-badge">Live</span>Sunderland, UK — Global Reach</div>
+      <h1>Build with<br><em>Intelligent</em><br>Systems</h1>
+      <p class="hero-desc">AI-Solutions Ltd designs, deploys, and scales AI infrastructure for organisations that want real competitive advantage — not demos.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="showPage('services')">Explore Services</button>
+        <button class="btn btn-ghost" onclick="showPage('contact')">Talk to Us</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-num">120<span>+</span></div><div class="hero-stat-label">Clients worldwide</div></div>
+        <div><div class="hero-stat-num">98<span>%</span></div><div class="hero-stat-label">Retention rate</div></div>
+        <div><div class="hero-stat-num">14<span>yr</span></div><div class="hero-stat-label">In operation</div></div>
+        <div><div class="hero-stat-num">6<span>×</span></div><div class="hero-stat-label">Avg. ROI delivered</div></div>
+      </div>
+    </div>
+  </section>
+  <div class="about-strip">
+    <div class="about-strip-grid">
+      <div>
+        <div class="section-label">Who We Are</div>
+        <h2>Grounded in research.<br>Obsessed with outcomes.</h2>
+        <p>Founded in Sunderland in 2010, we've grown from a three-person research lab into a full-service AI consultancy trusted by multinationals and fast-growing startups alike.</p>
+        <div class="about-stat-row">
+          <div class="about-stat"><strong>£2.4B</strong><span>client value unlocked</span></div>
+          <div class="about-stat"><strong>28</strong><span>full-time researchers</span></div>
+          <div class="about-stat"><strong>19</strong><span>countries active</span></div>
+        </div>
+      </div>
+      <div><button class="btn btn-pulse" onclick="showPage('about')" style="margin-top:1rem">Read Our Story →</button></div>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Six practices.<br>One direction.</h2>
+    <p class="section-sub">From initial scoping to live deployment and ongoing optimisation, we cover the full lifecycle of applied AI.</p>
+    <div class="services-grid" id="home-services-grid">
+      <p style="color:var(--ink-60);text-align:center;grid-column:1/-1">Loading services...</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="section-label">Case Studies</div>
+    <h2 class="section-title">Work we're proud of.</h2>
+    <div class="portfolio-grid">
+      <div class="card portfolio-card" onclick="openPortfolioModal('autovision')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPortfolioModal('autovision')"><div class="portfolio-thumb">🏭</div><h3>AutoVision QC System</h3><p>Deployed a real-time defect detection system, reducing inspection time by 78% and scrap rate by 31%.</p><div class="tech-badges"><span class="badge">PyTorch</span><span class="badge">OpenCV</span><span class="badge">NVIDIA Jetson</span></div><div class="portfolio-card-more">View case study <span>→</span></div></div>
+      <div class="card portfolio-card" onclick="openPortfolioModal('fraudguard')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPortfolioModal('fraudguard')"><div class="portfolio-thumb">🏦</div><h3>FraudGuard ML</h3><p>Real-time fraud detection for a UK fintech processing 2M+ daily transactions — 99.3% precision.</p><div class="tech-badges"><span class="badge">XGBoost</span><span class="badge">Kafka</span><span class="badge">AWS</span></div><div class="portfolio-card-more">View case study <span>→</span></div></div>
+      <div class="card portfolio-card" onclick="openPortfolioModal('retailiq')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPortfolioModal('retailiq')"><div class="portfolio-thumb">🛒</div><h3>RetailIQ Demand Engine</h3><p>Forecasting platform covering 14,000 SKUs across 200 stores, cutting overstock costs by £4.2M annually.</p><div class="tech-badges"><span class="badge">Prophet</span><span class="badge">BigQuery</span><span class="badge">Looker</span></div><div class="portfolio-card-more">View case study <span>→</span></div></div>
+    </div>
+    <div style="margin-top:2rem"><button class="btn btn-ghost" onclick="showPage('portfolio')">View All Case Studies →</button></div>
+  </section>
+  <section class="section" style="background:var(--white); padding-top: clamp(4rem,8vw,7rem)">
+    <div class="section-label">Client Voices</div>
+    <h2 class="section-title">What our clients say.</h2>
+    <div class="testimonials-grid">
+      <div class="card testimonial-card"><p class="testimonial-text">AI-Solutions didn't just deliver a model — they embedded with our engineering team and transferred real capability.</p><div class="testimonial-author"><strong>Elaine Thornton</strong><span>Head of Data, NorthShore Logistics</span></div></div>
+      <div class="card testimonial-card"><p class="testimonial-text">The fraud detection system paid for itself in the first quarter. The team's rigour around edge cases was unlike anything I've seen.</p><div class="testimonial-author"><strong>Kwame Asante</strong><span>CTO, Payflow Africa</span></div></div>
+      <div class="card testimonial-card"><p class="testimonial-text">Their ethics framework helped us get regulatory approval six months ahead of schedule.</p><div class="testimonial-author"><strong>Dr Lena Brauer</strong><span>Chief Medical Officer, MediAI GmbH</span></div></div>
+    </div>
+  </section>
+  <div class="cta-band">
+    <h2>Ready to make your data<br><em>work harder?</em></h2>
+    <button class="btn btn-pulse" onclick="showPage('contact')" style="font-size:1rem; padding:14px 32px">Start a Conversation →</button>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand"><span class="dot"></span>AI-Solutions Ltd</div><p>Applied AI consultancy headquartered in Sunderland, UK. Building intelligent systems since 2010.</p></div>
+      <div><h4>Company</h4><ul><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('services')">Services</a></li><li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li><li><a href="#" onclick="showPage('events')">Events</a></li><li><a href="#" onclick="showPage('admin')">Admin</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#">tech@ai-solutions.co.np</a></li><li><a href="#">+99 888 555 222</a></li><li><a href="#">Sunderland, SR1 3QY</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 AI-Solutions Ltd. All rights reserved.</p><p style="font-family:var(--ff-mono); font-size:0.72rem; color:rgba(255,255,255,0.3)">Built with intelligence.</p></div>
+     <button class="nav-admin-btn" id="admin-nav-btn" onclick="handleAdminNav()">Admin</button>
+  </footer>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <section class="section">
+    <div class="section-label">Our Story</div>
+    <div class="mission-grid">
+      <div>
+        <h2 class="section-title">Built to solve problems that matter.</h2>
+        <p>AI-Solutions Ltd was founded in 2010 by a team of researchers from Durham University who believed that the gap between academic AI and industrial application was costing businesses billions.</p>
+        <p style="margin-top:1rem">Today, we're a team of 68 people — researchers, engineers, ethicists, and strategists — working across industries from healthcare to heavy manufacturing.</p>
+        <p style="margin-top:1rem">We are headquartered in Sunderland because we believe world-class technical talent isn't confined to London.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.15rem; margin-bottom:1rem">Our Values</h3>
+        <ul class="values-list">
+          <li><span class="val-icon">🔬</span><div><strong>Rigour over hype</strong><span>We deploy only what we can explain, measure, and stand behind.</span></div></li>
+          <li><span class="val-icon">🤝</span><div><strong>Partnership not dependency</strong><span>We build capability in our clients, not lock-in.</span></div></li>
+          <li><span class="val-icon">🌍</span><div><strong>Responsible by design</strong><span>Fairness, transparency, and privacy are engineering constraints.</span></div></li>
+          <li><span class="val-icon">🧠</span><div><strong>Continuous learning</strong><span>We run an internal research programme and contribute to open science.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="section-label">By the Numbers</div>
+    <h2 class="section-title">The team behind the work.</h2>
+    <div class="team-stats">
+      <div class="team-stat-card"><div class="num">68</div><div class="lbl">Team members</div></div>
+      <div class="team-stat-card"><div class="num">14</div><div class="lbl">Years in operation</div></div>
+      <div class="team-stat-card"><div class="num">19</div><div class="lbl">Countries served</div></div>
+      <div class="team-stat-card"><div class="num">120+</div><div class="lbl">Completed projects</div></div>
+    </div>
+  </section>
+  <div class="cta-band"><h2>Want to join the team or<br><em>partner with us?</em></h2><button class="btn btn-pulse" onclick="showPage('contact')">Get in Touch →</button></div>
+ <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand"><span class="dot"></span>AI-Solutions Ltd</div><p>Applied AI consultancy headquartered in Sunderland, UK. Building intelligent systems since 2010.</p></div>
+      <div><h4>Company</h4><ul><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('services')">Services</a></li><li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li><li><a href="#" onclick="showPage('events')">Events</a></li><li><a href="#" onclick="showPage('admin')">Admin</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#">tech@ai-solutions.co.np</a></li><li><a href="#">+99 888 555 222</a></li><li><a href="#">Sunderland, SR1 3QY</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 AI-Solutions Ltd. All rights reserved.</p><p style="font-family:var(--ff-mono); font-size:0.72rem; color:rgba(255,255,255,0.3)">Built with intelligence.</p></div>
+     <button class="nav-admin-btn" id="admin-nav-btn" onclick="handleAdminNav()">Admin</button>
+  </footer>
+</div>
+
+<!-- SERVICES -->
+<!-- SERVICES -->
+<div id="page-services" class="page">
+
+<section class="section">
+
+<div class="section-label">Capabilities</div>
+
+<h2 class="section-title">
+Our Professional Services
+</h2>
+
+<p class="section-sub">
+We provide AI, Web Development, Mobile Apps,
+Cybersecurity, Cloud Solutions, and Digital Transformation services.
+Choose the service that best fits your business.
+</p>
+
+<div class="services-full-grid" id="services-public-grid">
+  <p style="color:var(--ink-60);text-align:center;grid-column:1/-1">Loading services...</p>
+</div>
+
+</section>
+<!-- FEEDBACK SECTION -->
+
+<section class="section feedback-section">
+
+<div class="section-label">
+Client Feedback
+</div>
+
+<h2 class="section-title">
+What Our Clients Say
+</h2>
+
+<p class="section-sub">
+Trusted by businesses for delivering innovative and reliable technology solutions.
+</p>
+
+<div class="feedback-grid">
+
+<div class="card feedback-card">
+<div class="feedback-stars">★★★★★</div>
+
+<p>
+AI-Solutions transformed our business processes with intelligent automation.
+The team was professional, responsive, and delivered excellent results.
+</p>
+
+<h4>Sarah Johnson</h4>
+<span>Business Owner</span>
+
+</div>
+
+<div class="card feedback-card">
+<div class="feedback-stars">★★★★★</div>
+
+<p>
+Our new website exceeded expectations. The design is modern,
+fast, and perfectly represents our brand.
+</p>
+
+<h4>Michael Brown</h4>
+<span>E-Commerce Manager</span>
+
+</div>
+
+<div class="card feedback-card">
+<div class="feedback-stars">★★★★★</div>
+
+<p>
+Their cybersecurity assessment helped us identify critical vulnerabilities
+and strengthen our company's security posture.
+</p>
+
+<h4>David Wilson</h4>
+<span>IT Director</span>
+
+</div>
+
+</div>
+
+<div class="feedback-form-wrapper">
+
+<h3 class="feedback-form-title">
+Leave Your Feedback
+</h3>
+
+<form id="feedback-form">
+
+<div class="field">
+<label>Your Name</label>
+<input type="text" placeholder="Enter your name">
+</div>
+
+<div class="field">
+<label>Your Feedback</label>
+<textarea placeholder="Share your experience with us"></textarea>
+</div>
+
+<button class="btn btn-primary">
+Submit Feedback
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- QUOTATION SECTION -->
+
+<section class="section" style="background:var(--white);">
+
+<div class="section-label">
+Get A Quote
+</div>
+
+<h2 class="section-title">
+Request a Free Quotation
+</h2>
+
+<p class="section-sub">
+Tell us about your project and our team
+will provide a customized quotation.
+</p>
+<form id="quote-form">
+
+<div class="form-row">
+
+<div class="field">
+<label>Full Name</label>
+<input type="text" placeholder="Enter your name">
+</div>
+
+<div class="field">
+<label>Email</label>
+<input type="email" placeholder="Enter your email">
+</div>
+
+</div>
+
+<div class="field">
+<label>Service Required</label>
+
+<select id="service-select">
+<option>AI Solutions</option>
+<option>Web Development</option>
+<option>Mobile App Development</option>
+<option>Cyber Security</option>
+<option>Cloud Solutions</option>
+<option>Data Analytics</option>
+</select>
+
+</div>
+
+<div class="field">
+<label>Project Details</label>
+
+<textarea placeholder="Describe your project"></textarea>
+
+</div>
+
+<button class="btn btn-primary">
+Submit Quotation Request
+</button>
+
+</form>
+
+</section>
+
+<div class="cta-band">
+
+<h2>
+Need a custom solution?
+<em>Let's build it together.</em>
+</h2>
+
+<button
+class="btn btn-pulse"
+onclick="showPage('contact')">
+Contact Us →
+</button>
+
+</div>
+
+<footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand"><span class="dot"></span>AI-Solutions Ltd</div><p>Applied AI consultancy headquartered in Sunderland, UK. Building intelligent systems since 2010.</p></div>
+      <div><h4>Company</h4><ul><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('services')">Services</a></li><li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li><li><a href="#" onclick="showPage('events')">Events</a></li><li><a href="#" onclick="showPage('admin')">Admin</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#">tech@ai-solutions.co.np</a></li><li><a href="#">+99 888 555 222</a></li><li><a href="#">Sunderland, SR1 3QY</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 AI-Solutions Ltd. All rights reserved.</p><p style="font-family:var(--ff-mono); font-size:0.72rem; color:rgba(255,255,255,0.3)">Built with intelligence.</p></div>
+     <button class="nav-admin-btn" id="admin-nav-btn" onclick="handleAdminNav()">Admin</button>
+  </footer>
+
+</div>
+
+<!-- PORTFOLIO -->
+<div id="page-portfolio" class="page">
+  <section class="section">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">Problems solved.<br>Numbers proven.</h2>
+    <p class="section-sub">Each case study represents a live system we designed, deployed, and continue to support.</p>
+    <div class="portfolio-full-grid">
+      <div class="card portfolio-card" onclick="openPortfolioModal('autovision')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPortfolioModal('autovision')"><div class="portfolio-thumb">🏭</div><h3>AutoVision QC System</h3><p>Tier-1 automotive supplier — 78% reduction in inspection time. 31% drop in scrap rate. Zero line stoppages in 18 months.</p><div class="tech-badges"><span class="badge">PyTorch</span><span class="badge">OpenCV</span><span class="badge">NVIDIA Jetson</span><span class="badge">TensorRT</span></div><div class="portfolio-card-more">View case study <span>→</span></div></div>
+      <div class="card portfolio-card" onclick="openPortfolioModal('fraudguard')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPortfolioModal('fraudguard')"><div class="portfolio-thumb">🏦</div><h3>FraudGuard ML</h3><p>UK fintech — 2M+ daily transactions. 99.3% precision, 97.8% recall, sub-30ms latency. Saved £18M in year one.</p><div class="tech-badges"><span class="badge">XGBoost</span><span class="badge">Kafka</span><span class="badge">AWS SageMaker</span><span class="badge">Evidently AI</span></div><div class="portfolio-card-more">View case study <span>→</span></div></div>
+      <div class="card portfolio-card" onclick="openPortfolioModal('retailiq')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPortfolioModal('retailiq')"><div class="portfolio-thumb">🛒</div><h3>RetailIQ Demand Engine</h3><p>National UK retailer — 14,000 SKU forecasting. £4.2M annual overstock reduction. 91% forecast accuracy.</p><div class="tech-badges"><span class="badge">Prophet</span><span class="badge">BigQuery</span><span class="badge">Looker</span><span class="badge">dbt</span></div><div class="portfolio-card-more">View case study <span>→</span></div></div>
+      <div class="card portfolio-card" onclick="openPortfolioModal('clinicalread')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPortfolioModal('clinicalread')"><div class="portfolio-thumb">🏥</div><h3>ClinicalRead NLP</h3><p>NHS Trust — automated extraction from 12M clinical notes. Reduced coding time by 65%. Now live in 4 NHS Trusts.</p><div class="tech-badges"><span class="badge">spaCy</span><span class="badge">BERT</span><span class="badge">Azure</span><span class="badge">HL7 FHIR</span></div><div class="portfolio-card-more">View case study <span>→</span></div></div>
+      <div class="card portfolio-card" onclick="openPortfolioModal('gridsense')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPortfolioModal('gridsense')"><div class="portfolio-thumb">⚡</div><h3>GridSense Anomaly Detection</h3><p>European energy utility — 4,000 smart grid nodes. 94% of faults detected before outage. £2.1M/year savings.</p><div class="tech-badges"><span class="badge">LSTM</span><span class="badge">InfluxDB</span><span class="badge">Grafana</span><span class="badge">GCP</span></div><div class="portfolio-card-more">View case study <span>→</span></div></div>
+      <div class="card portfolio-card" onclick="openPortfolioModal('harvestai')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openPortfolioModal('harvestai')"><div class="portfolio-thumb">🌾</div><h3>HarvestAI Crop Intelligence</h3><p>AgriTech startup — satellite + drone analysis across 28,000 hectares. 22% yield improvement in pilot season.</p><div class="tech-badges"><span class="badge">Sentinel-2</span><span class="badge">NDVI</span><span class="badge">U-Net</span><span class="badge">PostGIS</span></div><div class="portfolio-card-more">View case study <span>→</span></div></div>
+    </div>
+  </section>
+  <div class="cta-band"><h2>Your challenge could be<br><em>next on this list.</em></h2><button class="btn btn-pulse" onclick="showPage('contact')">Let's Talk →</button></div>
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand"><span class="dot"></span>AI-Solutions Ltd</div><p>Applied AI consultancy headquartered in Sunderland, UK. Building intelligent systems since 2010.</p></div>
+      <div><h4>Company</h4><ul><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('services')">Services</a></li><li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li><li><a href="#" onclick="showPage('events')">Events</a></li><li><a href="#" onclick="showPage('admin')">Admin</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#">tech@ai-solutions.co.np</a></li><li><a href="#">+99 888 555 222</a></li><li><a href="#">Sunderland, SR1 3QY</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 AI-Solutions Ltd. All rights reserved.</p><p style="font-family:var(--ff-mono); font-size:0.72rem; color:rgba(255,255,255,0.3)">Built with intelligence.</p></div>
+     <button class="nav-admin-btn" id="admin-nav-btn" onclick="handleAdminNav()">Admin</button>
+  </footer>
+</div>
+
+<!-- EVENTS -->
+<!-- EVENTS -->
+<div id="page-events" class="page">
+  <section class="section">
+
+    <div class="section-label">Events & Gallery</div>
+
+    <h2 class="section-title">
+      Meet us in person.
+    </h2>
+
+    <p class="section-sub">
+      We run public talks, workshops, training sessions, and industry events.
+      Explore our ongoing, upcoming, and past events.
+    </p>
+
+    <!-- ONGOING EVENTS -->
+    <h3 style="margin-top:40px;margin-bottom:20px;">
+      🔥 Ongoing Events
+    </h3>
+    <div class="events-list" id="events-ongoing">
+      <p style="color:var(--ink-60)">Loading ongoing events...</p>
+    </div>
+
+    <!-- UPCOMING EVENTS -->
+    <h3 style="margin-top:50px;margin-bottom:20px;">
+      🚀 Upcoming Events
+    </h3>
+    <div class="events-list" id="events-upcoming">
+      <p style="color:var(--ink-60)">Loading upcoming events...</p>
+    </div>
+
+    <!-- PAST EVENTS -->
+    <h3 style="margin-top:50px;margin-bottom:20px;">
+      📸 Past Events
+    </h3>
+    <div class="events-list" id="events-past">
+      <p style="color:var(--ink-60)">Loading past events...</p>
+    </div>
+
+    <h3 style="margin-top:50px;margin-bottom:20px;">
+      📸 Gallery
+    </h3>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="image/image.png" alt="Past Event" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item"><img src="image/image copy.png" alt="Past Event" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item"><img src="image/image copy 2.png" alt="Past Event" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item"><img src="image/image copy 3.png" alt="Past Event" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item"><img src="image/image copy 4.png" alt="Past Event" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item"><img src="image/image copy 5.png" alt="Past Event" style="width:100%;height:100%;object-fit:cover;"></div>
+    </div>
+
+  </section>
+
+  <div class="cta-band">
+    <h2>
+      Join our next event and
+      <em>grow with us.</em>
+    </h2>
+
+    <button class="btn btn-pulse"
+            onclick="showPage('contact')">
+      Register Interest →
+    </button>
+  </div>
+<footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand"><span class="dot"></span>AI-Solutions Ltd</div><p>Applied AI consultancy headquartered in Sunderland, UK. Building intelligent systems since 2010.</p></div>
+      <div><h4>Company</h4><ul><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('services')">Services</a></li><li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li><li><a href="#" onclick="showPage('events')">Events</a></li><li><a href="#" onclick="showPage('admin')">Admin</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#">tech@ai-solutions.co.np</a></li><li><a href="#">+99 888 555 222</a></li><li><a href="#">Sunderland, SR1 3QY</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 AI-Solutions Ltd. All rights reserved.</p><p style="font-family:var(--ff-mono); font-size:0.72rem; color:rgba(255,255,255,0.3)">Built with intelligence.</p></div>
+     <button class="nav-admin-btn" id="admin-nav-btn" onclick="handleAdminNav()">Admin</button>
+  </footer>
+
+</div>
+<!-- REGISTRATION -->
+<div id="page-registration" class="page">
+
+  <section class="registration-section">
+
+    <div class="section-label">Registration</div>
+
+    <h2 class="section-title">
+      Register For Our Events & Services
+    </h2>
+
+    <p class="section-sub">
+      Fill out the form below and our team will contact you shortly.
+    </p>
+
+    <form class="registration-form">
+
+      <div class="form-row">
+
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter your full name">
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="Enter your email">
+        </div>
+
+      </div>
+
+      <div class="form-row">
+
+        <div class="field">
+          <label>Phone</label>
+          <input type="tel" placeholder="Enter your phone number">
+        </div>
+
+        <div class="field">
+          <label>Select Event</label>
+
+          <select id="registration-event">
+            <option>AI Training Bootcamp</option>
+            <option>Cyber Security Workshop</option>
+            <option>Web Development Masterclass</option>
+            <option>Startup Summit</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="field">
+        <label>Message</label>
+
+        <textarea rows="5"
+                  placeholder="Tell us about your interest"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        Register Now
+      </button>
+
+    </form>
+
+  </section>
+
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <section class="section">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title">Let's work on something real.</h2>
+        <p class="section-sub" style="margin-bottom:0">We respond to every enquiry within one business day. For urgent matters, call us directly.</p>
+        <div class="contact-info-block">
+          <div class="contact-info-item"><span class="icon">📧</span><div><strong>Email</strong><span>tech@ai-solutions.co.np</span></div></div>
+          <div class="contact-info-item"><span class="icon">📞</span><div><strong>Phone</strong><span>+99 888 555 222</span></div></div>
+          <div class="contact-info-item"><span class="icon">📍</span><div><strong>Head Office</strong><span>Sunderland Software Centre, UK</span></div></div>
+          <div class="contact-info-item"><span class="icon">🕐</span><div><strong>Office Hours</strong><span>Mon–Sat, 08:30–17:30 GMT</span></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:1.1rem; margin-bottom:1.5rem">Send us an enquiry</h3>
+        <div id="contact-msg" class="form-msg"></div>
+        <form id="enquiry-form">
+          <div class="form-row">
+            <div class="field"><label for="f-name">Full Name *</label><input type="text" id="f-name" placeholder="Enter Your Name" required /></div>
+            <div class="field"><label for="f-email">Email Address *</label><input type="email" id="f-email" placeholder="Enter Your Email" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="f-phone">Phone Number *</label><input type="tel" id="f-phone" placeholder="+44 7700 900000" required /></div>
+            <div class="field"><label for="f-company">Company Name *</label><input type="text" id="f-company" placeholder="Jes Ltd" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="f-country">Country *</label><input type="text" id="f-country" placeholder="UK" required /></div>
+            <div class="field"><label for="f-job-title">Your Job Title *</label><input type="text" id="f-job-title" placeholder="Head of Department" required /></div>
+          </div>
+          <div class="field"><label for="f-details">Tell us about your project *</label><textarea id="f-details" placeholder="Describe your challenge, data you have, and what outcomes you're aiming for..." required></textarea></div>
+          <button type="submit" class="btn btn-primary" id="contact-submit" style="align-self:flex-start; margin-top:0.5rem">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand"><span class="dot"></span>AI-Solutions Ltd</div><p>Applied AI consultancy headquartered in Sunderland, UK. Building intelligent systems since 2010.</p></div>
+      <div><h4>Company</h4><ul><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('services')">Services</a></li><li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li><li><a href="#" onclick="showPage('events')">Events</a></li><li><a href="#" onclick="showPage('admin')">Admin</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#">tech@ai-solutions.co.np</a></li><li><a href="#">+99 888 555 222</a></li><li><a href="#">Sunderland, SR1 3QY</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 AI-Solutions Ltd. All rights reserved.</p><p style="font-family:var(--ff-mono); font-size:0.72rem; color:rgba(255,255,255,0.3)">Built with intelligence.</p></div>
+     <button class="nav-admin-btn" id="admin-nav-btn" onclick="handleAdminNav()">Admin</button>
+  </footer>
+</div>
+
+<!-- LOGIN -->
+<div id="page-login" class="page">
+  <div class="login-wrap">
+    <div class="login-card">
+      <h2>Admin Login</h2>
+      <p>Sign in to access the dashboard.</p>
+      <div id="login-msg" class="form-msg"></div>
+      <form id="login-form">
+        <div class="field"><label for="l-user">Username</label><input type="text" id="l-user" placeholder="admin" required autocomplete="username" /></div>
+        <div class="field"><label for="l-pass">Password</label><input type="password" id="l-pass" placeholder="••••••••" required autocomplete="current-password" /></div>
+        <button type="submit" class="btn btn-primary" id="login-submit" style="margin-top:0.5rem; width:100%; justify-content:center">Sign In</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="page-admin" class="page">
+  <div class="admin-bar">
+    <div><h2>Dashboard</h2><div class="admin-user" id="admin-username-display"></div></div>
+    <button class="btn-logout" onclick="logout()">Sign Out</button>
+  </div>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <button class="admin-side-link active" onclick="switchTab('enquiries', this)"><span class="icn">📥</span> Enquiries</button>
+      <button class="admin-side-link" onclick="switchTab('events', this)"><span class="icn">📅</span> Events</button>
+      <button class="admin-side-link" onclick="switchTab('services', this)"><span class="icn">🛠️</span> Services</button>
+      <button class="admin-side-link" onclick="switchTab('portfolio', this)"><span class="icn">📁</span> Portfolio</button>
+      <button class="admin-side-link" onclick="switchTab('gallery', this)"><span class="icn">🖼️</span> Gallery</button>
+      <button class="admin-side-link" onclick="switchTab('registrations', this)"><span class="icn">📝</span> Registrations</button>
+      <button class="admin-side-link" onclick="switchTab('analytics', this)"><span class="icn">📊</span> Analytics</button>
+    </aside>
+    <div class="admin-main">
+     <div class="admin-content">
+
+      <!-- Stats -->
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="s-label">Total Enquiries</div>
+          <div class="s-num" id="s-total">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="s-label">New</div>
+          <div class="s-num c-new" id="s-new">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="s-label">In Progress</div>
+          <div class="s-num c-prog" id="s-prog">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="s-label">Resolved</div>
+          <div class="s-num c-done" id="s-done">—</div>
+        </div>
+      </div>
+        <div class="admin-panel active" id="panel-enquiries">
+
+    <div class="table-controls">
+      <select class="filter-select" id="status-filter" onchange="loadEnquiries(1)">
+        <option value="">All Statuses</option>
+        <option value="new">New</option>
+        <option value="in-progress">In Progress</option>
+        <option value="resolved">Resolved</option>
+      </select>
+      <span id="enquiry-count" style="font-size:0.85rem;color:var(--ink-60);margin-left:auto"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Country</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="enquiry-tbody">
+          <tr>
+            <td colspan="6">No enquiries yet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+
+  </div>
+    <!-- EVENTS -->
+  <div class="admin-panel" id="panel-events">
+
+    <div class="admin-form" id="event-form-wrap">
+      <h3 id="event-form-title">Add New Event</h3>
+      <input type="hidden" id="evt-edit-id">
+      <div class="admin-form-row">
+        <input type="text" id="evt-name" placeholder="Event Name" required>
+        <input type="date" id="evt-date" required>
+      </div>
+      <div class="admin-form-row">
+        <input type="text" id="evt-time" placeholder="Time (e.g. 10:00 AM)">
+        <select id="evt-status">
+          <option value="upcoming">Upcoming</option>
+          <option value="ongoing">Ongoing</option>
+          <option value="past">Past</option>
+        </select>
+      </div>
+      <textarea id="evt-desc" placeholder="Event Description" required></textarea>
+      <div class="admin-form-row">
+        <input type="text" id="evt-location" placeholder="Location (optional)">
+        <label style="display:flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer">
+          <input type="checkbox" id="evt-registration" checked> Registration Open
+        </label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-primary" onclick="saveEvent()">Save Event</button>
+        <button class="btn" style="display:none" id="evt-cancel-btn" onclick="cancelEventEdit()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Registration</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="event-tbody">
+          <tr><td colspan="5">Loading events...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+ 
+
+
+<!-- SERVICES -->
+  <div class="admin-panel" id="panel-services">
+
+    <div class="admin-form" id="service-form-wrap">
+      <h3 id="service-form-title">Add New Service</h3>
+      <input type="hidden" id="svc-edit-id">
+      <div class="admin-form-row">
+        <input type="text" id="svc-name" placeholder="Service Name" required>
+        <input type="text" id="svc-price" placeholder="Price (e.g. NPR 50,000)" required>
+      </div>
+      <div class="admin-form-row">
+        <input type="text" id="svc-icon" placeholder="Icon emoji (e.g. 🤖)" maxlength="4">
+        <select id="svc-category">
+          <option value="ai">AI Solutions</option>
+          <option value="web">Web Development</option>
+          <option value="mobile">Mobile Apps</option>
+          <option value="security">Cyber Security</option>
+          <option value="cloud">Cloud Solutions</option>
+          <option value="data">Data Analytics</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <textarea id="svc-desc" placeholder="Service Description" required></textarea>
+      <input type="text" id="svc-features" placeholder="Features (comma separated, e.g. ML Models, Automation, Consulting)">
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-primary" onclick="saveService()">Save Service</button>
+        <button class="btn" style="display:none" id="svc-cancel-btn" onclick="cancelServiceEdit()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Icon</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="service-tbody">
+          <tr><td colspan="7">Loading services...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+<!-- PORTFOLIO -->
+  <div class="admin-panel" id="panel-portfolio">
+
+    <div class="admin-form" id="portfolio-form-wrap">
+      <h3 id="portfolio-form-title">Add New Portfolio Item</h3>
+      <input type="hidden" id="pf-edit-id">
+      <div class="admin-form-row">
+        <input type="text" id="pf-name" placeholder="Project Name" required>
+        <input type="text" id="pf-client" placeholder="Client (optional)">
+      </div>
+      <div class="admin-form-row">
+        <input type="text" id="pf-icon" placeholder="Icon emoji (e.g. 🏭)" maxlength="4">
+        <input type="text" id="pf-category" placeholder="Category (e.g. AI, Web)">
+      </div>
+      <textarea id="pf-desc" placeholder="Project Description" required></textarea>
+      <input type="text" id="pf-tags" placeholder="Tags (comma separated, e.g. PyTorch, OpenCV, AWS)">
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-primary" onclick="savePortfolio()">Save Project</button>
+        <button class="btn" style="display:none" id="pf-cancel-btn" onclick="cancelPortfolioEdit()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Icon</th>
+            <th>Name</th>
+            <th>Client</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="portfolio-tbody">
+          <tr><td colspan="7">Loading portfolio...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+<!-- GALLERY -->
+<div class="admin-panel" id="panel-gallery">
+
+    <div class="admin-form" id="gallery-form-wrap">
+      <h3 id="gallery-form-title">Add Gallery Image</h3>
+      <input type="hidden" id="gl-edit-id">
+      <div class="admin-form-row">
+        <input type="text" id="gl-title" placeholder="Image Title" required>
+        <input type="text" id="gl-category" placeholder="Category (e.g. events, office)">
+      </div>
+      <input type="text" id="gl-url" placeholder="Image URL (https://...)" required>
+      <textarea id="gl-desc" placeholder="Image Description (optional)"></textarea>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-primary" onclick="saveGallery()">Save Image</button>
+        <button class="btn" style="display:none" id="gl-cancel-btn" onclick="cancelGalleryEdit()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Preview</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="gallery-tbody">
+          <tr><td colspan="5">Loading gallery...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+<!-- REGISTRATIONS -->
+ <div class="admin-panel" id="panel-registrations">
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Program</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="registration-tbody">
+          <tr><td colspan="7">Loading registrations...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+<!-- ANALYTICS -->
+  <!-- ANALYTICS -->
+<div class="admin-panel" id="panel-analytics">
+
+  <div class="analytics-grid">
+
+    <div class="analytics-card">
+      <h3>Enquiries by Status</h3>
+      <div class="bar-chart" id="status-chart"></div>
+    </div>
+
+    <div class="analytics-card">
+      <h3>Top 5 Countries</h3>
+      <div class="bar-chart" id="country-chart"></div>
+    </div>
+
+    <div class="analytics-card" style="grid-column:1/-1">
+      <h3>Monthly Trend (6 months)</h3>
+      <div class="monthly-chart" id="monthly-chart"></div>
+    </div>
+
+  </div>
+
+</div>
+    </div>
+  </div>
+</div>
+</div>
+<!-- Enquiry Modal -->
+<div class="modal-overlay" id="enquiry-modal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('enquiry-modal').classList.remove('open')">×</button>
+    <h3 id="modal-name"></h3>
+    <div class="modal-meta" id="modal-meta"></div>
+    <div id="modal-body"></div>
+    <div class="status-update-row">
+      <select class="filter-select" id="modal-status-sel"><option value="new">New</option><option value="in-progress">In Progress</option><option value="resolved">Resolved</option></select>
+      <button class="btn btn-primary" onclick="updateStatus()" style="padding:9px 20px; font-size:0.875rem">Update Status</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reply Modal -->
+<div class="modal-overlay" id="reply-modal" onclick="closeReplyModal(event)">
+  <div class="modal" style="max-width:520px">
+    <button class="modal-close" onclick="document.getElementById('reply-modal').classList.remove('open')">×</button>
+    <h3 style="margin-bottom:0.35rem">Reply to Customer</h3>
+    <div id="reply-to-badge" class="reply-to-badge">✉ </div>
+    <div style="margin-bottom:1rem">
+      <label class="reply-modal-label" for="reply-subject">Subject</label>
+      <input class="reply-input" id="reply-subject" type="text" placeholder="Re: Your enquiry at AI Solutions Ltd" />
+    </div>
+    <div style="margin-bottom:1.5rem">
+      <label class="reply-modal-label" for="reply-message">Message</label>
+      <textarea class="reply-textarea" id="reply-message" placeholder="Write your reply here…"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button onclick="document.getElementById('reply-modal').classList.remove('open')" style="padding:9px 18px;border-radius:8px;border:1.5px solid var(--ink-20);font-size:0.875rem;font-weight:600;cursor:pointer">Cancel</button>
+      <button class="btn btn-primary" id="send-reply-btn" onclick="sendReply()" style="padding:9px 22px;font-size:0.875rem">Send Reply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Portfolio Detail Modal -->
+<div class="modal-overlay" id="portfolio-modal" onclick="closePortfolioModal(event)">
+  <div class="modal" style="max-width:600px">
+    <button class="modal-close" onclick="document.getElementById('portfolio-modal').classList.remove('open')">×</button>
+    <div class="pf-modal-thumb" id="pf-modal-thumb"></div>
+    <h3 id="pf-modal-name"></h3>
+    <div class="modal-meta" id="pf-modal-client"></div>
+    <p class="pf-modal-summary" id="pf-modal-summary"></p>
+    <div class="pf-modal-stats" id="pf-modal-stats"></div>
+    <div class="tech-badges" id="pf-modal-badges"></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+
+
+<!-- ═══ CHATBOT WIDGET ═══════════════════════════════════════════════ -->
+<button id="chatbot-fab" onclick="toggleChat()" aria-label="Open chat">
+  <span id="fab-icon">💬</span>
+  <div class="fab-badge"></div>
+</button>
+
+<div id="chatbot-window" role="dialog" aria-label="AI-Solutions chat assistant">
+  <div class="chat-header">
+    <div class="chat-header-avatar">🤖</div>
+    <div class="chat-header-info">
+      <strong>AI-Solutions Assistant</strong>
+      
+    </div>
+    <button class="chat-header-close" onclick="toggleChat()" aria-label="Close chat">×</button>
+  </div>
+
+  <div class="chat-messages" id="chat-messages"></div>
+
+  <div class="chat-quick-replies" id="quick-replies">
+    <button class="chat-quick-btn" onclick="sendQuick('What services do you offer?')">Our services</button>
+    <button class="chat-quick-btn" onclick="sendQuick('Tell me about your case studies')">Case studies</button>
+    <button class="chat-quick-btn" onclick="sendQuick('How do I get in touch?')">Contact us</button>
+  </div>
+
+  <div class="chat-input-row">
+    <textarea id="chat-input" placeholder="Ask us anything…" rows="1" onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+    <button id="chat-send" onclick="sendChatMessage()" aria-label="Send">➤</button>
+  </div>
+</div>
+
+<script>
+  // ─── SITE NAVIGATION ──────────────────────────────────────────────
+  const API = window.location.origin + '/api';
+  let token = localStorage.getItem('ai_admin_token');
+  let adminUser = JSON.parse(localStorage.getItem('ai_admin_user') || 'null');
+  let currentPage = 1;
+  let currentEnquiryId = null;
+  let statsCache = null;
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById('page-' + name);
+    if (el) { el.classList.add('active'); window.scrollTo(0, 0); }
+    document.querySelectorAll('.nav-links a').forEach(a => { a.classList.toggle('active', a.dataset.page === name); });
+    if (name === 'admin') { if (!token) { showPage('login'); return; } loadAdminData(); }
+    if (name === 'services') loadPublicServices();
+    if (name === 'events') loadPublicEvents();
+    return false;
+  }
+  function handleAdminNav() { if (token) showPage('admin'); else showPage('login'); }
+
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('login-submit');
+    const msg = document.getElementById('login-msg');
+    msg.className = 'form-msg';
+    btn.innerHTML = '<span class="spinner"></span> Signing in…'; btn.disabled = true;
+    try {
+      const res = await fetch(`${API}/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: document.getElementById('l-user').value, password: document.getElementById('l-pass').value }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Login failed');
+      token = data.token; adminUser = data.admin;
+      localStorage.setItem('ai_admin_token', token); localStorage.setItem('ai_admin_user', JSON.stringify(adminUser));
+      showPage('admin'); toast('Welcome back, ' + adminUser.username + '!', 'success');
+    } catch (err) { msg.textContent = err.message; msg.className = 'form-msg error'; }
+    finally { btn.textContent = 'Sign In'; btn.disabled = false; }
+  });
+
+  function logout() { token = null; adminUser = null; localStorage.removeItem('ai_admin_token'); localStorage.removeItem('ai_admin_user'); showPage('home'); toast('Signed out.'); }
+
+  document.getElementById('enquiry-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('contact-submit');
+    const msg = document.getElementById('contact-msg');
+    msg.className = 'form-msg';
+    btn.innerHTML = '<span class="spinner"></span> Sending…'; btn.disabled = true;
+    try {
+      const res = await fetch(`${API}/enquiries`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: document.getElementById('f-name').value, email: document.getElementById('f-email').value, phone: document.getElementById('f-phone').value, companyName: document.getElementById('f-company').value, country: document.getElementById('f-country').value, jobTitle: document.getElementById('f-job-title').value, jobDetails: document.getElementById('f-details').value }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Submission failed');
+      msg.textContent = '✓ Enquiry received! We\'ll be in touch within one business day.'; msg.className = 'form-msg success'; e.target.reset();
+    } catch (err) { msg.textContent = err.message; msg.className = 'form-msg error'; }
+    finally { btn.textContent = 'Send Enquiry'; btn.disabled = false; }
+  });
+
+  function loadAdminData() { if (adminUser) document.getElementById('admin-username-display').textContent = '@' + adminUser.username; loadStats(); loadEnquiries(1); }
+  async function apiFetch(path, opts = {}) {
+    const res = await fetch(API + path, { ...opts, headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`, ...(opts.headers || {}) } });
+    if (res.status === 401) { logout(); throw new Error('Session expired. Please log in again.'); }
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || `Request failed (${res.status})`);
+    return data;
+  }
+  async function loadStats() { try { const data = await apiFetch('/stats'); statsCache = data; document.getElementById('s-total').textContent = data.total; document.getElementById('s-new').textContent = data.new; document.getElementById('s-prog').textContent = data.inProgress; document.getElementById('s-done').textContent = data.resolved; renderAnalytics(data); } catch (err) { console.error('Stats error', err); } }
+  async function loadEnquiries(page) {
+    currentPage = page;
+    const status = document.getElementById('status-filter').value;
+    const tbody = document.getElementById('enquiry-tbody');
+    tbody.innerHTML = '<tr class="loading-row"><td colspan="6"><div class="spinner"></div></td></tr>';
+    try {
+      const qs = `?page=${page}&limit=10${status && status !== 'All Statuses' ? '&status=' + encodeURIComponent(status) : ''}`;
+      const data = await apiFetch('/enquiries' + qs);
+      document.getElementById('enquiry-count').textContent = `${data.total} enquiry${data.total !== 1 ? 's' : ''}`;
+      if (!data.enquiries.length) { tbody.innerHTML = '<tr class="loading-row"><td colspan="6" style="color:var(--ink-60)">No enquiries found.</td></tr>'; document.getElementById('pagination').innerHTML = ''; return; }
+      tbody.innerHTML = data.enquiries.map(e => `<tr><td><strong>${esc(e.name)}</strong><br><span style="font-size:0.78rem;color:var(--ink-60)">${esc(e.email)}</span></td><td>${esc(e.companyName)}</td><td>${esc(e.country)}</td><td><span class="status-pill ${e.status}">${e.status}</span></td><td style="font-family:var(--ff-mono);font-size:0.78rem;color:var(--ink-60)">${fmtDate(e.createdAt)}</td><td><div class="tbl-actions"><button class="tbl-btn" onclick="openModal('${e._id}')">View</button><button class="tbl-btn reply" onclick="openReplyModal('${e._id}', '${esc(e.name)}', '${esc(e.email)}')">✉ Reply</button><button class="tbl-btn danger" onclick="deleteEnquiry('${e._id}', '${esc(e.name)}')">Delete</button></div></td></tr>`).join('');
+      renderPagination(page, data.pages);
+    } catch (err) {
+      tbody.innerHTML = `<tr class="loading-row"><td colspan="6" style="color:#b81c30">Failed to load enquiries: ${err.message}</td></tr>`;
+      document.getElementById('pagination').innerHTML = '';
+      toast(err.message || 'Failed to load enquiries', 'error');
+    }
+  }
+  function renderPagination(current, total) {
+    const el = document.getElementById('pagination');
+    if (total <= 1) { el.innerHTML = ''; return; }
+    let html = `<button class="page-btn" onclick="loadEnquiries(${current - 1})" ${current === 1 ? 'disabled' : ''}>← Prev</button>`;
+    for (let i = 1; i <= total; i++) html += `<button class="page-btn ${i === current ? 'active' : ''}" onclick="loadEnquiries(${i})">${i}</button>`;
+    html += `<button class="page-btn" onclick="loadEnquiries(${current + 1})" ${current === total ? 'disabled' : ''}>Next →</button>`;
+    el.innerHTML = html;
+  }
+  async function openModal(id) {
+    currentEnquiryId = id;
+    try {
+      const e = await apiFetch('/enquiries/' + id);
+      document.getElementById('modal-name').textContent = e.name;
+      document.getElementById('modal-meta').textContent = `${e.companyName} · ${e.country} · ${fmtDate(e.createdAt)}`;
+      document.getElementById('modal-body').innerHTML = `<div class="detail-row"><span class="detail-key">Email</span><span class="detail-val">${esc(e.email)}</span></div><div class="detail-row"><span class="detail-key">Phone</span><span class="detail-val">${esc(e.phone)}</span></div><div class="detail-row"><span class="detail-key">Job Title</span><span class="detail-val">${esc(e.jobTitle)}</span></div><div class="detail-row"><span class="detail-key">Details</span><span class="detail-val">${esc(e.jobDetails)}</span></div>`;
+      document.getElementById('modal-status-sel').value = e.status;
+      document.getElementById('enquiry-modal').classList.add('open');
+    } catch (err) { toast(err.message, 'error'); }
+  }
+  function closeModal(ev) { if (ev.target === document.getElementById('enquiry-modal')) document.getElementById('enquiry-modal').classList.remove('open'); }
+  async function updateStatus() {
+    const status = document.getElementById('modal-status-sel').value;
+    try { await apiFetch(`/enquiries/${currentEnquiryId}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }); toast('Status updated to ' + status, 'success'); document.getElementById('enquiry-modal').classList.remove('open'); loadEnquiries(currentPage); loadStats(); } catch (err) { toast(err.message, 'error'); }
+  }
+  async function deleteEnquiry(id, name) {
+    if (!confirm(`Delete enquiry from ${name}? This cannot be undone.`)) return;
+    try { await apiFetch('/enquiries/' + id, { method: 'DELETE' }); toast('Enquiry deleted.', 'success'); loadEnquiries(currentPage); loadStats(); } catch (err) { toast(err.message, 'error'); }
+  }
+  let currentReplyEnquiryId = null;
+  function openReplyModal(id, name, email) {
+    currentReplyEnquiryId = id;
+    document.getElementById('reply-to-badge').textContent = '✉ ' + name + ' <' + email + '>';
+    document.getElementById('reply-subject').value = 'Re: Your enquiry at AI Solutions Ltd';
+    document.getElementById('reply-message').value = '';
+    document.getElementById('reply-modal').classList.add('open');
+  }
+  function closeReplyModal(ev) { if (ev.target === document.getElementById('reply-modal')) document.getElementById('reply-modal').classList.remove('open'); }
+  async function sendReply() {
+    const subject = document.getElementById('reply-subject').value.trim();
+    const message = document.getElementById('reply-message').value.trim();
+    if (!subject || !message) { toast('Please fill in subject and message.', 'error'); return; }
+    const btn = document.getElementById('send-reply-btn');
+    btn.textContent = 'Sending…'; btn.disabled = true;
+    try {
+      await apiFetch('/enquiries/' + currentReplyEnquiryId + '/reply', { method: 'POST', body: JSON.stringify({ subject, message }) });
+      toast('Reply sent successfully!', 'success');
+      document.getElementById('reply-modal').classList.remove('open');
+      loadEnquiries(currentPage);
+      loadStats();
+    } catch (err) { toast(err.message || 'Failed to send reply', 'error'); }
+    finally { btn.textContent = 'Send Reply'; btn.disabled = false; }
+  }
+
+  // ─── PORTFOLIO DETAIL MODAL ───────────────────────────────────────
+  const portfolioData = {
+    autovision: {
+      icon: '🏭', name: 'AutoVision QC System', client: 'Tier-1 Automotive Supplier',
+      summary: 'A real-time computer-vision quality control system deployed on the production line, catching defects as parts move down the belt instead of relying on manual end-of-line inspection. Built on edge hardware so detection happens in milliseconds with zero impact on line speed.',
+      stats: [ { num: '78%', lbl: 'Faster inspection' }, { num: '31%', lbl: 'Lower scrap rate' }, { num: '18mo', lbl: 'Zero stoppages' } ],
+      tags: ['PyTorch', 'OpenCV', 'NVIDIA Jetson', 'TensorRT']
+    },
+    fraudguard: {
+      icon: '🏦', name: 'FraudGuard ML', client: 'UK Fintech',
+      summary: 'A streaming fraud-detection pipeline that scores every transaction in real time as it flows through the payments system. Replaced a rules-based engine with a gradient-boosted model that adapts to new fraud patterns without manual rule updates.',
+      stats: [ { num: '99.3%', lbl: 'Precision' }, { num: '97.8%', lbl: 'Recall' }, { num: '<30ms', lbl: 'Latency' }, { num: '£18M', lbl: 'Saved (yr 1)' } ],
+      tags: ['XGBoost', 'Kafka', 'AWS SageMaker', 'Evidently AI']
+    },
+    retailiq: {
+      icon: '🛒', name: 'RetailIQ Demand Engine', client: 'National UK Retailer',
+      summary: 'A demand-forecasting platform covering thousands of SKUs across hundreds of stores, giving merchandising teams store-level forecasts instead of one national number. Cut both overstock and stockouts by accounting for local seasonality and promotions.',
+      stats: [ { num: '14,000', lbl: 'SKUs forecast' }, { num: '200', lbl: 'Stores covered' }, { num: '£4.2M', lbl: 'Saved annually' }, { num: '91%', lbl: 'Forecast accuracy' } ],
+      tags: ['Prophet', 'BigQuery', 'Looker', 'dbt']
+    },
+    clinicalread: {
+      icon: '🏥', name: 'ClinicalRead NLP', client: 'NHS Trust',
+      summary: 'An NLP system that automatically extracts structured clinical codes from free-text doctor notes, cutting the manual coding workload for hospital administrators while improving consistency. Designed around HL7 FHIR so it slots into existing NHS records systems.',
+      stats: [ { num: '12M', lbl: 'Notes processed' }, { num: '65%', lbl: 'Less coding time' }, { num: '4', lbl: 'NHS Trusts live' } ],
+      tags: ['spaCy', 'BERT', 'Azure', 'HL7 FHIR']
+    },
+    gridsense: {
+      icon: '⚡', name: 'GridSense Anomaly Detection', client: 'European Energy Utility',
+      summary: 'A time-series anomaly detection system monitoring thousands of smart grid nodes, flagging early signs of equipment failure before they cause an outage. Engineers get alerts hours ahead instead of finding out after the lights go out.',
+      stats: [ { num: '4,000', lbl: 'Grid nodes' }, { num: '94%', lbl: 'Faults caught early' }, { num: '£2.1M', lbl: 'Saved per year' } ],
+      tags: ['LSTM', 'InfluxDB', 'Grafana', 'GCP']
+    },
+    harvestai: {
+      icon: '🌾', name: 'HarvestAI Crop Intelligence', client: 'AgriTech Startup',
+      summary: 'A satellite and drone imagery pipeline that scores crop health across large farming operations, helping agronomists target irrigation and treatment to the exact fields that need it instead of treating everything uniformly.',
+      stats: [ { num: '28,000', lbl: 'Hectares analysed' }, { num: '22%', lbl: 'Yield improvement' } ],
+      tags: ['Sentinel-2', 'NDVI', 'U-Net', 'PostGIS']
+    }
+  };
+  function openPortfolioModal(id) {
+    const p = portfolioData[id];
+    if (!p) return;
+    document.getElementById('pf-modal-thumb').textContent = p.icon;
+    document.getElementById('pf-modal-name').textContent = p.name;
+    document.getElementById('pf-modal-client').textContent = p.client;
+    document.getElementById('pf-modal-summary').textContent = p.summary;
+    document.getElementById('pf-modal-stats').innerHTML = p.stats.map(s => `<div class="pf-stat"><div class="pf-stat-num">${s.num}</div><div class="pf-stat-lbl">${s.lbl}</div></div>`).join('');
+    document.getElementById('pf-modal-badges').innerHTML = p.tags.map(t => `<span class="badge">${t}</span>`).join('');
+    document.getElementById('portfolio-modal').classList.add('open');
+  }
+  function closePortfolioModal(ev) { if (ev.target === document.getElementById('portfolio-modal')) document.getElementById('portfolio-modal').classList.remove('open'); }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.admin-side-link').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active'); document.getElementById('panel-' + name).classList.add('active');
+    if (name === 'analytics' && statsCache) renderAnalytics(statsCache);
+    if (name === 'services') loadAdminServices();
+    if (name === 'events') loadAdminEvents();
+    if (name === 'portfolio') loadAdminPortfolio();
+    if (name === 'gallery') loadAdminGallery();
+    if (name === 'registrations') loadAdminRegistrations();
+  }
+function renderAnalytics(data) {
+
+  // ── Enquiries by Status ──
+  const statusRows = [
+    { label: 'New', count: data.new, color: 'var(--amber)' },
+    { label: 'In Progress', count: data.inProgress, color: '#4A9EE3' },
+    { label: 'Resolved', count: data.resolved, color: 'var(--pulse)' }
+  ];
+  const statusMax = Math.max(1, ...statusRows.map(r => r.count));
+  document.getElementById('status-chart').innerHTML = statusRows.map(r => `
+    <div class="bar-row">
+      <span class="bar-label">${esc(r.label)}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(r.count / statusMax * 100).toFixed(1)}%;background:${r.color}"></div></div>
+      <span class="bar-count">${r.count}</span>
+    </div>
+  `).join('') || '<p style="color:var(--ink-60);font-size:0.85rem">No data yet.</p>';
+
+  // ── Top 5 Countries ──
+  const countries = Object.entries(data.countries || {}).map(
+  ([country, count]) => ({ country, count })
+);
+  const countryMax = Math.max(1, ...countries.map(c => c.count));
+  document.getElementById('country-chart').innerHTML = countries.length ? countries.map(c => `
+    <div class="bar-row">
+      <span class="bar-label">${esc(c.country || 'Unknown')}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(c.count / countryMax * 100).toFixed(1)}%"></div></div>
+      <span class="bar-count">${c.count}</span>
+    </div>
+  `).join('') : '<p style="color:var(--ink-60);font-size:0.85rem">No data yet.</p>';
+
+  // ── Monthly Trend ──
+  const monthly = data.monthly || [];
+  const monthlyMax = Math.max(1, ...monthly.map(m => m.count));
+  document.getElementById('monthly-chart').innerHTML = monthly.length ? monthly.map(m => `
+    <div class="monthly-bar-wrap">
+      <div class="monthly-bar" style="height:${Math.max(4, (m.count / monthlyMax * 100))}%" title="${esc(m.month)}: ${m.count}"></div>
+      <span class="monthly-lbl">${esc(m.month)}</span>
+    </div>
+  `).join('') : '<p style="color:var(--ink-60);font-size:0.85rem">No data yet.</p>';
+
+}
+  function esc(str) { if (!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function fmtDate(iso) { return new Date(iso).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }); }
+  function toast(msg, type = '') { const el = document.createElement('div'); el.className = 'toast ' + type; el.textContent = msg; document.getElementById('toasts').appendChild(el); setTimeout(() => el.remove(), 3500); }
+  function toggleMobileNav() { const btn = document.getElementById('hamburger-btn'); const links = document.querySelector('.nav-links'); btn.classList.toggle('open'); links.classList.toggle('mobile-open'); }
+  function closeMobileNav() { document.getElementById('hamburger-btn').classList.remove('open'); document.querySelector('.nav-links').classList.remove('mobile-open'); }
+  (function init() { const btn = document.getElementById('admin-nav-btn'); if (token && adminUser) btn.textContent = 'Dashboard'; })();
+
+  // ═══ CHATBOT LOGIC ══════════════════════════════════════════════
+  const CHAT_SYSTEM = `You are the friendly, knowledgeable virtual assistant for AI-Solutions Ltd, an applied AI consultancy headquartered in Sunderland, UK. Founded in 2010, the company has 68 team members and has served 120+ clients across 19 countries.
+
+Services offered:
+- Machine Learning Engineering (custom models, training pipelines, production ML)
+- Computer Vision (object detection, segmentation, quality inspection, edge deployment)
+- Natural Language Processing (document intelligence, semantic search, RAG, chatbots, LLM fine-tuning)
+- Predictive Analytics (demand forecasting, churn prediction, risk scoring)
+- MLOps & Infrastructure (model monitoring, drift detection, CI/CD for ML, cloud-native on AWS/GCP/Azure)
+- AI Strategy & Ethics (governance, bias auditing, explainability, EU AI Act compliance)
+
+Notable case studies: AutoVision QC System (78% inspection time reduction), FraudGuard ML (£18M saved, 99.3% precision), RetailIQ Demand Engine (£4.2M overstock reduction), ClinicalRead NLP (NHS), GridSense Anomaly Detection, HarvestAI Crop Intelligence.
+
+Contact: tech@ai-solutions.co.np | +99 888 555 222 | Mon–Sat 08:30–17:30 GMT
+
+Keep responses concise, helpful, and warm. If someone wants to enquire about a project, encourage them to use the Contact page or email directly. Never make up facts not listed above.`;
+
+  let chatHistory = [];
+  let chatOpen = false;
+  let chatInitialised = false;
+
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    const win = document.getElementById('chatbot-window');
+    const fab = document.getElementById('chatbot-fab');
+    const icon = document.getElementById('fab-icon');
+    win.classList.toggle('open', chatOpen);
+    icon.textContent = chatOpen ? '✕' : '💬';
+    fab.style.background = chatOpen ? 'var(--navy)' : 'var(--pulse)';
+    if (chatOpen && !chatInitialised) { chatInitialised = true; initChat(); }
+  }
+
+  function initChat() {
+    addBotMessage("Hi there! 👋 I'm the AI-Solutions assistant. I can tell you about our services, case studies, team, or help you get in touch. What would you like to know?");
+  }
+
+  function addBotMessage(text) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg bot';
+    div.innerHTML = `<div class="chat-msg-avatar">🤖</div><div class="chat-bubble">${text.replace(/\n/g, '<br>')}</div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function addUserMessage(text) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg user';
+    div.innerHTML = `<div class="chat-bubble">${esc(text)}</div><div class="chat-msg-avatar">You</div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function addTypingIndicator() {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg bot'; div.id = 'typing-indicator';
+    div.innerHTML = `<div class="chat-msg-avatar">🤖</div><div class="chat-bubble"><div class="chat-typing"><span></span><span></span><span></span></div></div>`;
+    msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  function removeTypingIndicator() {
+    const el = document.getElementById('typing-indicator');
+    if (el) el.remove();
+  }
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    input.style.height = 'auto';
+    document.getElementById('quick-replies').style.display = 'none';
+    document.getElementById('chat-send').disabled = true;
+
+    addUserMessage(text);
+    chatHistory.push({ role: 'user', content: text });
+
+    const typing = addTypingIndicator();
+
+    try {
+      const response = await fetch(`${API}/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system: CHAT_SYSTEM,
+          messages: chatHistory
+        })
+      });
+
+      const data = await response.json();
+      removeTypingIndicator();
+
+      if (!response.ok) throw new Error(data.message || 'API error');
+
+      const reply = data.content?.[0]?.text || "I'm sorry, I couldn't generate a response. Please try again.";
+      chatHistory.push({ role: 'assistant', content: reply });
+      addBotMessage(reply);
+
+    } catch (err) {
+      removeTypingIndicator();
+      addBotMessage("Sorry, I'm having trouble connecting right now. Please email us at tech@ai-solutions.co.np or try again in a moment.");
+      console.error('Chat error:', err);
+    } finally {
+      document.getElementById('chat-send').disabled = false;
+      document.getElementById('chat-input').focus();
+    }
+  }
+
+  function sendQuick(text) {
+    document.getElementById('chat-input').value = text;
+    sendChatMessage();
+  }
+
+  function handleChatKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+  }
+
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+  }
+  function openRegistration(eventName){
+
+  showPage('registration');
+
+  const eventSelect =
+    document.getElementById('registration-event');
+
+  if(eventSelect){
+    eventSelect.value = eventName;
+  }
+
+}
+  function selectService(service){
+
+  document
+    .getElementById('service-select')
+    .value = service;
+
+  document
+    .getElementById('quote-form')
+    .scrollIntoView({
+      behavior:'smooth'
+    });
+
+}
+
+  // ═══ SERVICES CRUD ══════════════════════════════════════════════
+  async function loadAdminServices() {
+    const tbody = document.getElementById('service-tbody');
+    tbody.innerHTML = '<tr><td colspan="7"><div class="spinner"></div></td></tr>';
+    try {
+      const services = await apiFetch('/services');
+      if (!services.length) { tbody.innerHTML = '<tr><td colspan="7" style="color:var(--ink-60)">No services yet. Add your first service above.</td></tr>'; return; }
+      tbody.innerHTML = services.map(s => `<tr>
+        <td style="font-size:1.3rem">${esc(s.icon)}</td>
+        <td><strong>${esc(s.name)}</strong><br><span style="font-size:0.78rem;color:var(--ink-60)">${esc(s.description).substring(0, 60)}...</span></td>
+        <td><span class="status-pill ${s.active ? 'resolved' : 'new'}">${esc(s.category)}</span></td>
+        <td style="font-family:var(--ff-mono);font-size:0.85rem">${esc(s.price)}</td>
+        <td style="font-family:var(--ff-mono);font-size:0.78rem;color:var(--ink-60)">${fmtDate(s.createdAt)}</td>
+        <td><span class="status-pill ${s.active ? 'resolved' : 'new'}">${s.active ? 'Active' : 'Inactive'}</span></td>
+        <td><div class="tbl-actions">
+          <button class="tbl-btn" onclick="editService('${s._id}')">Edit</button>
+          <button class="tbl-btn danger" onclick="deleteService('${s._id}', '${esc(s.name)}')">Delete</button>
+        </div></td>
+      </tr>`).join('');
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="7" style="color:#b81c30">Failed to load services: ${err.message}</td></tr>`;
+    }
+  }
+
+  function cancelServiceEdit() {
+    document.getElementById('svc-edit-id').value = '';
+    document.getElementById('svc-name').value = '';
+    document.getElementById('svc-price').value = '';
+    document.getElementById('svc-icon').value = '';
+    document.getElementById('svc-category').value = 'other';
+    document.getElementById('svc-desc').value = '';
+    document.getElementById('svc-features').value = '';
+    document.getElementById('service-form-title').textContent = 'Add New Service';
+    document.getElementById('svc-cancel-btn').style.display = 'none';
+  }
+
+  async function saveService() {
+    const id = document.getElementById('svc-edit-id').value;
+    const name = document.getElementById('svc-name').value.trim();
+    const price = document.getElementById('svc-price').value.trim();
+    const icon = document.getElementById('svc-icon').value.trim() || '🔧';
+    const category = document.getElementById('svc-category').value;
+    const description = document.getElementById('svc-desc').value.trim();
+    const featuresStr = document.getElementById('svc-features').value.trim();
+    const features = featuresStr ? featuresStr.split(',').map(f => f.trim()).filter(Boolean) : [];
+
+    if (!name || !price || !description) { toast('Please fill in name, price, and description.', 'error'); return; }
+
+    try {
+      if (id) {
+        await apiFetch('/services/' + id, { method: 'PUT', body: JSON.stringify({ name, icon, description, price, features, category }) });
+        toast('Service updated!', 'success');
+      } else {
+        await apiFetch('/services', { method: 'POST', body: JSON.stringify({ name, icon, description, price, features, category }) });
+        toast('Service created!', 'success');
+      }
+      cancelServiceEdit();
+      loadAdminServices();
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function editService(id) {
+    try {
+      const s = await apiFetch('/services/' + id);
+      document.getElementById('svc-edit-id').value = s._id;
+      document.getElementById('svc-name').value = s.name;
+      document.getElementById('svc-price').value = s.price;
+      document.getElementById('svc-icon').value = s.icon;
+      document.getElementById('svc-category').value = s.category;
+      document.getElementById('svc-desc').value = s.description;
+      document.getElementById('svc-features').value = (s.features || []).join(', ');
+      document.getElementById('service-form-title').textContent = 'Edit Service';
+      document.getElementById('svc-cancel-btn').style.display = 'inline-block';
+      document.getElementById('service-form-wrap').scrollIntoView({ behavior: 'smooth' });
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function deleteService(id, name) {
+    if (!confirm(`Delete service "${name}"? This cannot be undone.`)) return;
+    try { await apiFetch('/services/' + id, { method: 'DELETE' }); toast('Service deleted.', 'success'); loadAdminServices(); } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function loadPublicServices() {
+    const grid = document.getElementById('services-public-grid');
+    try {
+      const res = await fetch(API + '/services/public');
+      const services = await res.json();
+      if (!services.length) { grid.innerHTML = '<p style="color:var(--ink-60);text-align:center;grid-column:1/-1">No services available yet.</p>'; return; }
+      grid.innerHTML = services.map(s => `<div class="card service-full-card">
+        <div class="service-icon">${esc(s.icon)}</div>
+        <h3>${esc(s.name)}</h3>
+        <p>${esc(s.description)}</p>
+        <h4 style="margin-top:15px;color:var(--pulse)">Starting Price: ${esc(s.price)}</h4>
+        ${s.features && s.features.length ? '<ul>' + s.features.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : ''}
+        <button class="btn btn-primary" style="margin-top:15px" onclick="selectService('${esc(s.name)}')">Request Quotation</button>
+      </div>`).join('');
+      loadHomeServices(services);
+    } catch (err) { grid.innerHTML = '<p style="color:#b81c30;text-align:center;grid-column:1/-1">Failed to load services.</p>'; }
+  }
+
+  function loadHomeServices(services) {
+    const grid = document.getElementById('home-services-grid');
+    if (!grid) return;
+    if (!services || !services.length) { grid.innerHTML = '<p style="color:var(--ink-60);text-align:center;grid-column:1/-1">No services available.</p>'; return; }
+    grid.innerHTML = services.slice(0, 6).map(s => `<div class="card service-card">
+      <div class="service-icon">${esc(s.icon)}</div>
+      <h3>${esc(s.name)}</h3>
+      <p>${esc(s.description).substring(0, 80)}...</p>
+      <span class="tag">${esc(s.category)}</span>
+    </div>`).join('');
+  }
+
+  // ═══ EVENTS CRUD ══════════════════════════════════════════════
+  async function loadAdminEvents() {
+    const tbody = document.getElementById('event-tbody');
+    tbody.innerHTML = '<tr><td colspan="5"><div class="spinner"></div></td></tr>';
+    try {
+      const events = await apiFetch('/events');
+      if (!events.length) { tbody.innerHTML = '<tr><td colspan="5" style="color:var(--ink-60)">No events yet. Add your first event above.</td></tr>'; return; }
+      tbody.innerHTML = events.map(e => {
+        const d = new Date(e.date);
+        return `<tr>
+          <td style="font-family:var(--ff-mono);font-size:0.82rem;white-space:nowrap">${fmtDate(e.date)}</td>
+          <td><strong>${esc(e.name)}</strong><br><span style="font-size:0.78rem;color:var(--ink-60)">${esc(e.description).substring(0, 50)}...</span></td>
+          <td><span class="status-pill ${e.status}">${esc(e.status)}</span></td>
+          <td>${e.registrationOpen ? '<span class="status-pill resolved">Open</span>' : '<span class="status-pill new">Closed</span>'}</td>
+          <td><div class="tbl-actions">
+            <button class="tbl-btn" onclick="editEvent('${e._id}')">Edit</button>
+            <button class="tbl-btn danger" onclick="deleteEvent('${e._id}', '${esc(e.name)}')">Delete</button>
+          </div></td>
+        </tr>`;
+      }).join('');
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="5" style="color:#b81c30">Failed to load events: ${err.message}</td></tr>`;
+    }
+  }
+
+  function cancelEventEdit() {
+    document.getElementById('evt-edit-id').value = '';
+    document.getElementById('evt-name').value = '';
+    document.getElementById('evt-date').value = '';
+    document.getElementById('evt-time').value = '';
+    document.getElementById('evt-status').value = 'upcoming';
+    document.getElementById('evt-desc').value = '';
+    document.getElementById('evt-location').value = '';
+    document.getElementById('evt-registration').checked = true;
+    document.getElementById('event-form-title').textContent = 'Add New Event';
+    document.getElementById('evt-cancel-btn').style.display = 'none';
+  }
+
+  async function saveEvent() {
+    const id = document.getElementById('evt-edit-id').value;
+    const name = document.getElementById('evt-name').value.trim();
+    const date = document.getElementById('evt-date').value;
+    const time = document.getElementById('evt-time').value.trim();
+    const status = document.getElementById('evt-status').value;
+    const description = document.getElementById('evt-desc').value.trim();
+    const location = document.getElementById('evt-location').value.trim();
+    const registrationOpen = document.getElementById('evt-registration').checked;
+
+    if (!name || !date || !description) { toast('Please fill in name, date, and description.', 'error'); return; }
+
+    try {
+      if (id) {
+        await apiFetch('/events/' + id, { method: 'PUT', body: JSON.stringify({ name, date, time, status, description, location, registrationOpen }) });
+        toast('Event updated!', 'success');
+      } else {
+        await apiFetch('/events', { method: 'POST', body: JSON.stringify({ name, date, time, status, description, location, registrationOpen }) });
+        toast('Event created!', 'success');
+      }
+      cancelEventEdit();
+      loadAdminEvents();
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function editEvent(id) {
+    try {
+      const e = await apiFetch('/events/' + id);
+      document.getElementById('evt-edit-id').value = e._id;
+      document.getElementById('evt-name').value = e.name;
+      document.getElementById('evt-date').value = new Date(e.date).toISOString().split('T')[0];
+      document.getElementById('evt-time').value = e.time || '';
+      document.getElementById('evt-status').value = e.status;
+      document.getElementById('evt-desc').value = e.description;
+      document.getElementById('evt-location').value = e.location || '';
+      document.getElementById('evt-registration').checked = e.registrationOpen;
+      document.getElementById('event-form-title').textContent = 'Edit Event';
+      document.getElementById('evt-cancel-btn').style.display = 'inline-block';
+      document.getElementById('event-form-wrap').scrollIntoView({ behavior: 'smooth' });
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function deleteEvent(id, name) {
+    if (!confirm(`Delete event "${name}"? This cannot be undone.`)) return;
+    try { await apiFetch('/events/' + id, { method: 'DELETE' }); toast('Event deleted.', 'success'); loadAdminEvents(); } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function loadPublicEvents() {
+    const ongoingEl = document.getElementById('events-ongoing');
+    const upcomingEl = document.getElementById('events-upcoming');
+    const pastEl = document.getElementById('events-past');
+    try {
+      const res = await fetch(API + '/events/public');
+      const events = await res.json();
+      const ongoing = events.filter(e => e.status === 'ongoing');
+      const upcoming = events.filter(e => e.status === 'upcoming');
+      const past = events.filter(e => e.status === 'past');
+
+      function renderEventCard(e) {
+        const d = new Date(e.date);
+        const day = String(d.getDate()).padStart(2, '0');
+        const mon = d.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+        return `<div class="card event-card">
+          <div class="event-date"><div class="day">${day}</div><div class="mon">${mon}</div></div>
+          <div class="event-info">
+            <h3>${esc(e.name)}</h3>
+            <p>${esc(e.description)}</p>
+            <div class="event-meta">
+              ${e.time ? '<span>🕘 ' + esc(e.time) + '</span>' : ''}
+              ${e.location ? '<span>📍 ' + esc(e.location) + '</span>' : ''}
+              ${e.status === 'ongoing' ? '<span>🕘 Running Now</span>' : ''}
+              ${e.registrationOpen ? '<span>🎟 Open Registration</span>' : ''}
+            </div>
+            ${e.registrationOpen ? '<button class="btn btn-primary" style="margin-top:15px" onclick="openRegistration(\'' + esc(e.name) + '\')">Register</button>' : ''}
+          </div>
+        </div>`;
+      }
+
+      ongoingEl.innerHTML = ongoing.length ? ongoing.map(renderEventCard).join('') : '<p style="color:var(--ink-60)">No ongoing events.</p>';
+      upcomingEl.innerHTML = upcoming.length ? upcoming.map(renderEventCard).join('') : '<p style="color:var(--ink-60)">No upcoming events.</p>';
+      pastEl.innerHTML = past.length ? past.map(renderEventCard).join('') : '<p style="color:var(--ink-60)">No past events.</p>';
+    } catch (err) {
+      ongoingEl.innerHTML = '<p style="color:#b81c30">Failed to load events.</p>';
+      upcomingEl.innerHTML = '';
+      pastEl.innerHTML = '';
+    }
+  }
+
+  // ═══ PORTFOLIO CRUD ════════════════════════════════════════════
+  async function loadAdminPortfolio() {
+    const tbody = document.getElementById('portfolio-tbody');
+    tbody.innerHTML = '<tr><td colspan="7"><div class="spinner"></div></td></tr>';
+    try {
+      const items = await apiFetch('/portfolio');
+      if (!items.length) { tbody.innerHTML = '<tr><td colspan="7" style="color:var(--ink-60)">No portfolio items yet. Add your first project above.</td></tr>'; return; }
+      tbody.innerHTML = items.map(p => `<tr>
+        <td style="font-size:1.3rem">${esc(p.icon)}</td>
+        <td><strong>${esc(p.name)}</strong><br><span style="font-size:0.78rem;color:var(--ink-60)">${esc(p.description).substring(0, 50)}...</span></td>
+        <td>${esc(p.client || '—')}</td>
+        <td><span class="status-pill resolved">${esc(p.category || 'other')}</span></td>
+        <td style="font-family:var(--ff-mono);font-size:0.78rem;color:var(--ink-60)">${fmtDate(p.createdAt)}</td>
+        <td><span class="status-pill ${p.active ? 'resolved' : 'new'}">${p.active ? 'Active' : 'Inactive'}</span></td>
+        <td><div class="tbl-actions">
+          <button class="tbl-btn" onclick="editPortfolio('${p._id}')">Edit</button>
+          <button class="tbl-btn danger" onclick="deletePortfolio('${p._id}', '${esc(p.name)}')">Delete</button>
+        </div></td>
+      </tr>`).join('');
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="7" style="color:#b81c30">Failed to load portfolio: ${err.message}</td></tr>`;
+    }
+  }
+
+  function cancelPortfolioEdit() {
+    document.getElementById('pf-edit-id').value = '';
+    document.getElementById('pf-name').value = '';
+    document.getElementById('pf-client').value = '';
+    document.getElementById('pf-icon').value = '';
+    document.getElementById('pf-category').value = '';
+    document.getElementById('pf-desc').value = '';
+    document.getElementById('pf-tags').value = '';
+    document.getElementById('portfolio-form-title').textContent = 'Add New Portfolio Item';
+    document.getElementById('pf-cancel-btn').style.display = 'none';
+  }
+
+  async function savePortfolio() {
+    const id = document.getElementById('pf-edit-id').value;
+    const name = document.getElementById('pf-name').value.trim();
+    const client = document.getElementById('pf-client').value.trim();
+    const icon = document.getElementById('pf-icon').value.trim() || '📁';
+    const category = document.getElementById('pf-category').value.trim() || 'other';
+    const description = document.getElementById('pf-desc').value.trim();
+    const tagsStr = document.getElementById('pf-tags').value.trim();
+    const tags = tagsStr ? tagsStr.split(',').map(t => t.trim()).filter(Boolean) : [];
+
+    if (!name || !description) { toast('Please fill in name and description.', 'error'); return; }
+
+    try {
+      if (id) {
+        await apiFetch('/portfolio/' + id, { method: 'PUT', body: JSON.stringify({ name, icon, client, category, description, tags }) });
+        toast('Portfolio item updated!', 'success');
+      } else {
+        await apiFetch('/portfolio', { method: 'POST', body: JSON.stringify({ name, icon, client, category, description, tags }) });
+        toast('Portfolio item created!', 'success');
+      }
+      cancelPortfolioEdit();
+      loadAdminPortfolio();
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function editPortfolio(id) {
+    try {
+      const p = await apiFetch('/portfolio/' + id);
+      document.getElementById('pf-edit-id').value = p._id;
+      document.getElementById('pf-name').value = p.name;
+      document.getElementById('pf-client').value = p.client || '';
+      document.getElementById('pf-icon').value = p.icon;
+      document.getElementById('pf-category').value = p.category || '';
+      document.getElementById('pf-desc').value = p.description;
+      document.getElementById('pf-tags').value = (p.tags || []).join(', ');
+      document.getElementById('portfolio-form-title').textContent = 'Edit Portfolio Item';
+      document.getElementById('pf-cancel-btn').style.display = 'inline-block';
+      document.getElementById('portfolio-form-wrap').scrollIntoView({ behavior: 'smooth' });
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function deletePortfolio(id, name) {
+    if (!confirm(`Delete portfolio item "${name}"? This cannot be undone.`)) return;
+    try { await apiFetch('/portfolio/' + id, { method: 'DELETE' }); toast('Portfolio item deleted.', 'success'); loadAdminPortfolio(); } catch (err) { toast(err.message, 'error'); }
+  }
+
+  // ═══ GALLERY CRUD ════════════════════════════════════════════
+  async function loadAdminGallery() {
+    const tbody = document.getElementById('gallery-tbody');
+    tbody.innerHTML = '<tr><td colspan="5"><div class="spinner"></div></td></tr>';
+    try {
+      const images = await apiFetch('/gallery');
+      if (!images.length) { tbody.innerHTML = '<tr><td colspan="5" style="color:var(--ink-60)">No gallery images yet. Add your first image above.</td></tr>'; return; }
+      tbody.innerHTML = images.map(g => `<tr>
+        <td><img src="${esc(g.imageUrl)}" alt="${esc(g.title)}" style="width:50px;height:50px;object-fit:cover;border-radius:6px"></td>
+        <td><strong>${esc(g.title)}</strong><br><span style="font-size:0.78rem;color:var(--ink-60)">${esc(g.description || '').substring(0, 40)}</span></td>
+        <td><span class="status-pill resolved">${esc(g.category)}</span></td>
+        <td style="font-family:var(--ff-mono);font-size:0.78rem;color:var(--ink-60)">${fmtDate(g.createdAt)}</td>
+        <td><div class="tbl-actions">
+          <button class="tbl-btn" onclick="editGallery('${g._id}')">Edit</button>
+          <button class="tbl-btn danger" onclick="deleteGallery('${g._id}', '${esc(g.title)}')">Delete</button>
+        </div></td>
+      </tr>`).join('');
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="5" style="color:#b81c30">Failed to load gallery: ${err.message}</td></tr>`;
+    }
+  }
+
+  function cancelGalleryEdit() {
+    document.getElementById('gl-edit-id').value = '';
+    document.getElementById('gl-title').value = '';
+    document.getElementById('gl-url').value = '';
+    document.getElementById('gl-category').value = '';
+    document.getElementById('gl-desc').value = '';
+    document.getElementById('gallery-form-title').textContent = 'Add Gallery Image';
+    document.getElementById('gl-cancel-btn').style.display = 'none';
+  }
+
+  async function saveGallery() {
+    const id = document.getElementById('gl-edit-id').value;
+    const title = document.getElementById('gl-title').value.trim() || 'Gallery Image';
+    const imageUrl = document.getElementById('gl-url').value.trim();
+    const category = document.getElementById('gl-category').value.trim() || 'general';
+    const description = document.getElementById('gl-desc').value.trim();
+
+    if (!imageUrl) { toast('Please enter an image URL.', 'error'); return; }
+
+    try {
+      if (id) {
+        await apiFetch('/gallery/' + id, { method: 'PUT', body: JSON.stringify({ title, imageUrl, category, description }) });
+        toast('Image updated!', 'success');
+      } else {
+        await apiFetch('/gallery', { method: 'POST', body: JSON.stringify({ title, imageUrl, category, description }) });
+        toast('Image added!', 'success');
+      }
+      cancelGalleryEdit();
+      loadAdminGallery();
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function editGallery(id) {
+    try {
+      const g = await apiFetch('/gallery/' + id);
+      document.getElementById('gl-edit-id').value = g._id;
+      document.getElementById('gl-title').value = g.title;
+      document.getElementById('gl-url').value = g.imageUrl;
+      document.getElementById('gl-category').value = g.category || '';
+      document.getElementById('gl-desc').value = g.description || '';
+      document.getElementById('gallery-form-title').textContent = 'Edit Gallery Image';
+      document.getElementById('gl-cancel-btn').style.display = 'inline-block';
+      document.getElementById('gallery-form-wrap').scrollIntoView({ behavior: 'smooth' });
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function deleteGallery(id, title) {
+    if (!confirm(`Delete image "${title}"? This cannot be undone.`)) return;
+    try { await apiFetch('/gallery/' + id, { method: 'DELETE' }); toast('Image deleted.', 'success'); loadAdminGallery(); } catch (err) { toast(err.message, 'error'); }
+  }
+
+  // ═══ REGISTRATIONS CRUD ════════════════════════════════════════════
+  async function loadAdminRegistrations() {
+    const tbody = document.getElementById('registration-tbody');
+    tbody.innerHTML = '<tr><td colspan="7"><div class="spinner"></div></td></tr>';
+    try {
+      const regs = await apiFetch('/registrations');
+      if (!regs.length) { tbody.innerHTML = '<tr><td colspan="7" style="color:var(--ink-60)">No registrations yet.</td></tr>'; return; }
+      tbody.innerHTML = regs.map(r => `<tr>
+        <td><strong>${esc(r.name)}</strong></td>
+        <td>${esc(r.email)}</td>
+        <td>${esc(r.phone || '—')}</td>
+        <td>${esc(r.program)}</td>
+        <td><span class="status-pill ${r.status}">${esc(r.status)}</span></td>
+        <td style="font-family:var(--ff-mono);font-size:0.78rem;color:var(--ink-60)">${fmtDate(r.createdAt)}</td>
+        <td><div class="tbl-actions">
+          <button class="tbl-btn" onclick="updateRegStatus('${r._id}', '${esc(r.status)}')">Status</button>
+          <button class="tbl-btn danger" onclick="deleteRegistration('${r._id}', '${esc(r.name)}')">Delete</button>
+        </div></td>
+      </tr>`).join('');
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="7" style="color:#b81c30">Failed to load registrations: ${err.message}</td></tr>`;
+    }
+  }
+
+  async function updateRegStatus(id, currentStatus) {
+    const statuses = ['pending', 'confirmed', 'cancelled'];
+    const next = statuses[(statuses.indexOf(currentStatus) + 1) % statuses.length];
+    try {
+      await apiFetch('/registrations/' + id, { method: 'PUT', body: JSON.stringify({ status: next }) });
+      toast('Registration status updated to ' + next, 'success');
+      loadAdminRegistrations();
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  async function deleteRegistration(id, name) {
+    if (!confirm(`Delete registration for "${name}"? This cannot be undone.`)) return;
+    try { await apiFetch('/registrations/' + id, { method: 'DELETE' }); toast('Registration deleted.', 'success'); loadAdminRegistrations(); } catch (err) { toast(err.message, 'error'); }
+  }
+
+</script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+    showPage('home');
+    loadPublicServices();
+
+    const fab = document.getElementById('chatbot-fab');
+
+    if (fab) {
+        fab.style.display = 'flex';
+        fab.style.visibility = 'visible';
+        fab.style.opacity = '1';
+        fab.style.zIndex = '99999';
+    }
+});
+</script>
+</body>
+</html>

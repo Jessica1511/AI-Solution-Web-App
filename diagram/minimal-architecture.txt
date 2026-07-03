@@ -1,0 +1,23 @@
+graph TD
+    A[Browser] --> B[Middleware: Helmet, CORS, Rate Limit]
+    B --> C[JWT Auth]
+    C --> D[API Routes]
+    D --> E[Enquiries]
+    D --> F[Services]
+    D --> G[Events]
+    D --> H[Portfolio]
+    D --> I[Gallery]
+    D --> J[Registrations]
+    D --> K[Stats]
+    D --> L[Chat]
+    D --> M[Auth]
+    E --> N[(MongoDB)]
+    F --> N
+    G --> N
+    H --> N
+    I --> N
+    J --> N
+    K --> N
+    L --> O[Gemini API]
+    M --> N
+    A --> P[Frontend SPA]

@@ -1,0 +1,63 @@
+Generate a UML Use Case Diagram for an AI Solutions Ltd web application with the following requirements:
+
+ACTORS:
+1. Public User - unauthenticated visitor
+2. Admin - authenticated administrator
+3. System - the Express.js backend server
+4. Google Gemini API - external AI chat service
+5. Gmail SMTP - external email service
+
+USE CASES FOR PUBLIC USER:
+- View Home Page
+- View About Page
+- View Services (public active services only)
+- View Portfolio (public active items only)
+- View Events and Gallery
+- Submit Contact Form (enquiry with name, email, phone, company, country, job title, job details)
+- Register for Event/Program
+- Use AI Chat Widget (sends messages to chat proxy)
+- Navigate between pages
+
+USE CASES FOR ADMIN:
+- Login with username and password
+- View Admin Dashboard
+- Manage Enquiries (view list, view detail, update status, delete)
+- Reply to Enquiry (sends email via Gmail SMTP, auto-updates status to in-progress)
+- Manage Services (create, read, update, delete, toggle active status)
+- Manage Events (create, read, update, delete)
+- Manage Portfolio (create, read, update, delete, toggle active status)
+- Manage Gallery (create, read, update, delete)
+- Manage Registrations (view list, update status and notes, delete)
+- View Analytics Dashboard (total enquiries, monthly trends, top countries, recent enquiries)
+- Logout
+
+USE CASES FOR SYSTEM:
+- Validate JWT Token on protected routes
+- Rate Limit API requests (200 per 15 minutes global, 10 per 15 minutes for login)
+- Validate Input (express-validator on all form submissions)
+- Hash Passwords (bcrypt before saving admin)
+- Proxy Chat to Gemini API (convert message format, return response)
+- Send Email via Gmail SMTP (Nodemailer transporter)
+- Serve Static Frontend Files
+- SPA Fallback for non-API routes
+
+RELATIONSHIPS:
+- Public User includes View Home Page, View About Page, View Services, View Portfolio, View Events and Gallery, Submit Contact Form, Register for Event/Program, Use AI Chat Widget
+- Admin includes Login, View Admin Dashboard, Manage Enquiries, Manage Services, Manage Events, Manage Portfolio, Manage Gallery, Manage Registrations, View Analytics Dashboard, Logout
+- Reply to Enquiry includes Send Email via Gmail SMTP
+- Use AI Chat Widget includes Proxy Chat to Gemini API
+- Submit Contact Form includes Validate Input
+- Login includes Validate Input, Rate Limit API requests
+- All protected Admin use cases include Validate JWT Token
+- All API use cases include Rate Limit API requests
+- System includes Hash Passwords, Serve Static Frontend Files, SPA Fallback
+
+CONSTRAINTS:
+- Admin must be authenticated before accessing any admin use case
+- Login has additional rate limiting (10 attempts per 15 minutes)
+- Contact form fields are required and validated
+- Enquiry status auto-changes to in-progress when admin sends reply
+- Chat widget converts user/assistant roles to user/model for Gemini API
+- Only active services and portfolio items are shown to public users
+
+Please generate a UML use case diagram in Mermaid syntax that includes all actors, use cases, and relationships listed above. Use proper UML notation with actors as stick figures, use cases as ovals, and relationships as solid lines for associations and dashed lines for include/extend relationships.
